@@ -703,8 +703,8 @@ async function img(url) {
   if (gl && GL2 && typeof createImageBitmap === 'function') try {
     const q = await fetch(url); if (q.ok) return await createImageBitmap(await q.blob(), BMP); } catch (e) { /* fall through to a plain image */ }
   return tag(url); }
-async function load(i) {
-  const url = src(S[i].img, S[i].file); let im = await img(url); await shaders; if (!gl && im && im.close) im = await tag(url);
+async function load(i, light) {
+  const url = light ? `img/${S[i].img}-1280.webp` : src(S[i].img, S[i].file); let im = await img(url); await shaders; if (!gl && im && im.close) im = await tag(url);
   if (im) { const ar = (im.naturalWidth || im.width) / (im.naturalHeight || im.height);
     if (gl) { await put(i, TX, im); free(im); } else fb[i].appendChild(im);
     AR[i] = ar; loaded[i] = true; }
@@ -718,8 +718,10 @@ const shaders = !gl ? Promise.resolve(still()) : compiled([PC, PM]).then(() => {
   gl.uniform1i(U.tA, 0); gl.uniform1i(U.tB, 1); gl.uniform1i(U.tA2, 2); gl.uniform1i(U.tB2, 3); gl.uniform1i(U.tC1, 4); gl.uniform1i(U.tC2, 5);
   ready = true; }).catch(e => { console.warn('background falls back to still pictures', e); still(); });
 const first = load(0);
-/* then the picture nearest to where the visitor is, whatever way they go */
-first.then(async () => { const left = S.map((_, i) => i).slice(1);
+/* then a light copy of every picture, so a quick jump down the page never meets an empty cloud,
+   and after that the full one, nearest to where the visitor is first */
+first.then(async () => { if (gl && BIG) for (let i = 1; i < NS; i += 3) await Promise.all([i, i + 1, i + 2].filter(k => k < NS).map(k => load(k, true)));
+  const left = S.map((_, i) => i).slice(1);
   while (left.length) { const at = Math.max(0, lastDom); left.sort((a, b) => Math.abs(a - at - .1) - Math.abs(b - at - .1)); await load(left.shift()); } });
 
 let Q = 1, bw = innerWidth, bh = innerHeight;
