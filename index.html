@@ -254,8 +254,25 @@ html:not(.sm) .ch{padding-top:22vh}
 #pins .home b::after{inset:-16px;border-color:#f0a578}
 #pins .home span{left:24px;top:-13px;font-size:13px;background:var(--rust);border-color:rgba(255,240,210,.5)}
 #pins .home i{left:34px}
+.dot.on{z-index:3}
+/* small screens: words passing under the header soften, so the logo and the call button stay readable */
+@media(max-width:900px){header::before{content:"";position:absolute;inset:0 0 -20px;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}}
+/* tall screens: the card sits centred under its point, or over it when the point is low */
+@media(max-width:1100px) and (orientation:portrait){
+  .dot i,.dot.flip i,#pins .home i{left:auto;right:auto;top:34px;transform:translate(-50%,14px);width:min(380px,84vw)}
+  .dot.on i,.dot.flip.on i{transform:translate(-50%,0)}
+  .dot.up i,.dot.up.flip i{top:auto;bottom:30px;transform:translate(-50%,-14px)}
+  .dot.up.on i{transform:translate(-50%,0)}}
+@media(max-height:760px) and (orientation:portrait){.dot i img{aspect-ratio:5/2;margin-bottom:12px}.dot i{padding-bottom:16px}.dot i em{margin-bottom:6px}.dot i strong{font-size:20px;margin-bottom:6px}}
+@media(max-height:600px) and (orientation:portrait){.dot i img{display:none}.dot i{padding-top:16px}}
+/* a phone on its side: no room for the card's picture, and the words start higher */
+@media(max-height:500px) and (orientation:landscape){
+  .dot i{width:min(300px,42vw);padding:16px 0}.dot i img{display:none}.dot i em{margin-bottom:6px}.dot i strong{font-size:18px;margin-bottom:6px}.dot i small{font-size:13px;line-height:1.45}
+  header{padding-top:8px;padding-bottom:8px}h2{font-size:clamp(28px,4.4vw,40px)!important}#spaces h2{font-size:clamp(26px,4vw,38px)!important}
+  html:not(.sm) .ch{padding-top:15vh}.lede{font-size:15px;margin-top:12px}.facts{margin-top:14px}.facts li{padding-top:10px}.go{margin-top:14px;min-height:44px}
+  #spaces .in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding-top:64px;padding-bottom:20px;gap:4vw}.list a{min-height:62px;padding-block:6px}.list h3{font-size:18px!important}.list p{font-size:13px;margin-top:0}
+  .list .sale{display:none}#hero .hl{font-size:34px;margin:8px 0 10px}#contact .big,.ct .big{font-size:56px;margin:12px 0 6px}}
 #osm{position:fixed;left:var(--pad);bottom:14px;z-index:6;font-size:11px;letter-spacing:.06em;color:var(--cream);text-decoration:none;opacity:0;visibility:hidden}
-@media(max-width:700px){#pins .home i{left:auto}}
 
 @media (prefers-reduced-motion:reduce){#rain{display:none}.dot b::after,#hero .cue svg{animation:none}}
 </style>
@@ -418,13 +435,13 @@ $('#list').innerHTML = SP.map((s, i) => `<li><a href="#contact" data-k="${s.k}">
    dap: sunlight moving through trees,
    shade (darkening behind the text, at x = sx), motes (dust in the light), night (city lights flicker), fog: placeholder colour. */
 const S = [
-  {id:'hero',    h:7,    img:'hero-sun', sky:1, z:[.64,.5], c:[[.53,.5],[.53,.36]], m:[[.5,.5],[.5,.38]], mz:[.46,.4], desat:.38, haze:0, bank:[.36,1.1], shade:0, sx:.5, motes:0, night:0, fog:[.93,.9,.83], ink:1, v:0, label:'Steep'},
+  {id:'hero',    h:7,    img:'hero-sun', sky:1, z:[.64,.5], c:[[.53,.5],[.53,.36]], m:[[.5,.5],[.5,.38]], desat:.38, haze:0, bank:[.36,1.1], shade:0, sx:.5, motes:0, night:0, fog:[.93,.9,.83], ink:1, v:0, label:'Steep'},
   {id:'ridge',   h:7.6,   img:'hill-sunset', z:[1.0,1.0], c:[[.5,.45],[.5,.45]], m:[[.36,.45],[.36,.45]], desat:.03, haze:.04, bank:[0,0], shade:0, sx:.15, motes:0, night:0, fog:[.94,.91,.84], ink:1, v:.04, label:'From above'},
-  {id:'spaces',  h:8.2, img:'f-cafe', z:[1.24,1.14], c:[[.52,.63],[.52,.66]], m:[[.42,.6],[.48,.62]], desat:.04, haze:.02, bank:[0,0], shade:0, sx:.5, motes:.5, night:0, fog:[.95,.86,.74], ink:1, v:.05, label:'Spaces'},
-  {id:'court',   h:8.8, img:'court-day',      z:[1.0,1.1], c:[[.5,.48],[.5,.44]], m:[[.42,.45],[.44,.42]], desat:.03, haze:.02, bank:[0,0], shade:0, sx:.18, motes:.9, night:0, dap:1, fog:[.96,.9,.8], ink:1, v:.05, label:'Dining'},
-  {id:'inside',  h:9.4, img:'shopfront', z:[1.0,1.08], c:[[.45,.5],[.44,.54]], m:[[.25,.5],[.27,.54]], desat:.03, haze:.02, bank:[0,0], shade:0, sx:.84, motes:.6, night:0, fog:[.96,.9,.8], ink:1, v:.05, label:'Shops'},
-  {id:'offices', h:10, img:'office', z:[1.0,1.08], c:[[.54,.5],[.56,.47]], m:[[.4,.5],[.42,.48]], desat:.03, haze:.02, bank:[0,0], shade:0, sx:.3, motes:0, night:0, fog:[.94,.82,.66], ink:1, v:.05, label:'Offices'},
-  {id:'clinics', h:10, img:'clinics', z:[1.0,1.08], c:[[.5,.5],[.52,.5]], m:[[.64,.5],[.67,.52]], desat:.02, haze:.02, bank:[0,0], shade:0, sx:.7, motes:0, night:0, fog:[.95,.86,.72], ink:1, v:.05, label:'Clinics'},
+  {id:'spaces',  h:8.2, img:'f-cafe', z:[1.24,1.14], c:[[.52,.63],[.52,.66]], m:[[.46,.5],[.5,.5]], desat:.04, haze:.02, bank:[0,0], shade:0, sx:.5, motes:.5, night:0, fog:[.95,.86,.74], ink:1, v:.05, label:'Spaces'},
+  {id:'court',   h:8.8, img:'court-day',      z:[1.0,1.1], c:[[.5,.48],[.5,.44]], m:[[.42,.5],[.5,.5]], desat:.03, haze:.02, bank:[0,0], shade:0, sx:.18, motes:.9, night:0, dap:1, fog:[.96,.9,.8], ink:1, v:.05, label:'Dining'},
+  {id:'inside',  h:9.4, img:'shopfront', z:[1.0,1.08], c:[[.45,.5],[.44,.54]], m:[[.28,.5],[.36,.5]], desat:.03, haze:.02, bank:[0,0], shade:0, sx:.84, motes:.6, night:0, fog:[.96,.9,.8], ink:1, v:.05, label:'Shops'},
+  {id:'offices', h:10, img:'office', z:[1.0,1.08], c:[[.54,.5],[.56,.47]], m:[[.46,.5],[.52,.5]], desat:.03, haze:.02, bank:[0,0], shade:0, sx:.3, motes:0, night:0, fog:[.94,.82,.66], ink:1, v:.05, label:'Offices'},
+  {id:'clinics', h:10, img:'clinics', z:[1.0,1.08], c:[[.5,.5],[.52,.5]], m:[[.54,.5],[.6,.5]], desat:.02, haze:.02, bank:[0,0], shade:0, sx:.7, motes:0, night:0, fog:[.95,.86,.72], ink:1, v:.05, label:'Clinics'},
   {id:'location', h:20.8, img:'map', z:[1.15,1.9], c:[[.5,.43],[.5,.36]], m:[[.52,.45],[.43,.4]], desat:0, haze:.02, bank:[0,0], shade:0, sx:.3, motes:0, night:0, fog:[.16,.22,.29], ink:0, v:.05, label:'Location'},
   {id:'contact', h:21.5,   img:'f-clouds', z:[1.0,1.08], c:[[.5,.5],[.5,.46]], m:[[.5,.5],[.5,.46]], desat:.05, haze:.05, bank:[.3,.8], shade:0, sx:.25, motes:0, night:0, fog:[.95,.9,.8], ink:0, v:.6, label:'Contact'}];
 const NS = S.length;
@@ -497,10 +514,10 @@ function tfog(i, y) { const r = TF[i]; if (!r) return 0; const k = Math.min(1, M
 /* the ridge: the whole picture, then the camera moves from point to point */
 function ridgeCam(y) {
   const p = (y - RG) / vh, nar = narrow(), ia = AR[1], asp = vw / vh;
-  const base = {z:1, x:nar ? .36 : .5, y:.45};
+  const F = fit(ia, .6), base = {z:F, x:nar ? .42 : .5, y:.45};
   const span = z => [(asp > ia ? 1 : asp / ia) / z, (asp > ia ? ia / asp : 1) / z];
-  const foc = k => { const z = nar ? 1.6 : 1.65, [sx, sy] = span(z), P = PTS[k];
-    return {z, x:P.x + (nar ? 0 : .15 * sx), y:P.y + (nar ? .17 * sy : .02 * sy)}; };
+  const foc = k => { const z = nar ? 1.25 : 1.65, [sx, sy] = span(z), P = PTS[k];
+    return {z, x:P.x + (nar ? 0 : .15 * sx), y:P.y + (nar ? (P.y > .5 ? -.12 : .14) * sy : .02 * sy)}; };
   let c = base, k = -1, f = 0; const n = PTS.length, q = p - TOUR0;
   if (q >= 0 && q < n * SEG) { k = Math.floor(q / SEG); f = ease(Math.min(1, (q - k * SEG) / MV));
     const a = k ? foc(k - 1) : base, b = foc(k);
@@ -512,7 +529,7 @@ function ridgeCam(y) {
 const HOME = {x:0.4273, y:0.3456};
 function mapCam(y) {
   const p = (y - LG) / vh, f = ease(Math.min(1, Math.max(0, (p - 1.55) / .95))), nar = narrow();
-  const a = nar ? {z:1, x:.52, y:.45} : {z:1.15, x:.5, y:.44}, b = nar ? {z:1.75, x:HOME.x, y:HOME.y + .07} : {z:1.9, x:HOME.x + .075, y:HOME.y + .02};
+  const F = fit(16 / 9, .56), a = nar ? {z:F, x:.5, y:.45} : {z:1.15, x:.5, y:.44}, b = nar ? {z:1.25, x:HOME.x, y:HOME.y + .12} : {z:1.9, x:HOME.x + .075, y:HOME.y + .02};
   return {z:lerp(a.z, b.z, f), x:lerp(a.x, b.x, f), y:lerp(a.y, b.y, f), t:f, p, f}; }
 function hourAt(y) {
   if (y <= HA[0][0]) return HA[0][1];
@@ -521,17 +538,19 @@ function hourAt(y) {
 const ease = t => t * t * t * (t * (6 * t - 15) + 10);   /* starts and stops with no jolt */
 const lerp = (a, b, t) => a + (b - a) * t;
 const narrow = () => vw / vh < .9;
+/* a wide picture on a tall screen: instead of filling the height and showing a thin slice, show at least this much of its width */
+const fit = (ia, part) => Math.min(1, vw / vh / ia / part);
 function cam(i, y) {
   if (S[i].id === 'ridge') return ridgeCam(y);
   if (S[i].id === 'location') return mapCam(y);
   const s = S[i], [a, b] = R[i], t = ease(Math.min(1, Math.max(0, (y - a) / (b - a))));
-  const nar = narrow(), Z = nar && s.mz ? s.mz : s.z, z = lerp(Z[0], Z[1], t);
+  const nar = narrow(), F = s.sky ? 1 : fit(AR[i], .49), h0 = fit(AR[i], .8), Z = nar && s.sky ? [h0, h0 * .9] : s.z, z = lerp(Z[0], Z[1], t) * F;
   if (s.f) { /* a framed picture: put its centre where f says on screen */
     const F = nar && s.mf ? s.mf : s.f, ia = AR[i], asp = vw / vh;
     const spx = (asp > ia ? 1 : asp / ia) / z, spy = (asp > ia ? ia / asp : 1) / z;
     return {z, x: .5 - (F[0] - .5) * spx, y: .5 - (F[1] - .5) * spy + (t - .5) * .02, t}; }
-  const C = nar && s.m ? s.m : s.c;
-  return {z, x: lerp(C[0][0], C[1][0], t), y: lerp(C[0][1], C[1][1], t), t};
+  const C = nar && s.m ? s.m : s.c, up = nar && s.sky ? Math.max(0, .64 - (vh - 300) / vh) / z : 0;
+  return {z, x: lerp(C[0][0], C[1][0], t), y: lerp(C[0][1], C[1][1], t) + up, t};
 }
 /* how far the second picture of a pair has taken over */
 function pairAt(i, y) { const s = S[i]; if (!s.pair || !loaded2[i]) return 0;
@@ -572,7 +591,7 @@ vec4 layer(sampler2D t,sampler2D t2,vec4 c,vec4 p,vec4 r,vec2 uv,float asp){
  float ia=c.w;vec2 span=asp>ia?vec2(1.,ia/asp):vec2(asp/ia,1.);
  float z=c.x*(1.+.014*sin(uT*.19));span/=z;
  vec2 ce=c.yz+uMouse*.012/z+vec2(.004*sin(uT*.13),.003*cos(uT*.11));
- if(p.x<.5)ce=clamp(ce,span*.5,1.-span*.5);
+ if(p.x<.5)ce=vec2(span.x<1.?clamp(ce.x,span.x*.5,1.-span.x*.5):.5,span.y<1.?clamp(ce.y,span.y*.5,1.-span.y*.5):.5);
  vec2 iuv=ce+(uv-.5)*span;vec4 col=texture2D(t,iuv,-.5);
  /* a light sharpen at the size of a screen pixel, held back where the edge is already strong */
  vec2 px=span/uRes;vec3 s1=texture2D(t,iuv+vec2(px.x,0.),-.5).rgb,s2=texture2D(t,iuv-vec2(px.x,0.),-.5).rgb,s3=texture2D(t,iuv+vec2(0.,px.y),-.5).rgb,s4=texture2D(t,iuv-vec2(0.,px.y),-.5).rgb;
@@ -606,7 +625,10 @@ vec4 layer(sampler2D t,sampler2D t2,vec4 c,vec4 p,vec4 r,vec2 uv,float asp){
   o*=1.+r.x*(.34*dp-.1)*smoothstep(.15,.6,l);}
  if(p.w>0.){float h=hash(floor(iuv*vec2(520.,300.)));float tw=.5+.5*sin(uT*(1.2+2.6*h)+h*50.);
   o*=1.+p.w*uNk*.55*(tw-.35)*smoothstep(.45,.85,l)*step(.55,h);}
- return vec4(grade(o),1.);}
+ /* on a tall screen the picture is shorter than the screen: cloud closes over its top and bottom */
+ float ed=1.;if(span.y>1.02){float ey=iuv.y+(texture2D(tC1,vec2(uv.x,1.-uv.y)).r-.5)*.22;
+  ed=mix(1.,smoothstep(.0,.15,ey)*(1.-smoothstep(.85,1.,ey)),smoothstep(1.02,1.12,span.y));}
+ return vec4(grade(o),ed);}
 void main(){vec2 uv=vec2(gl_FragCoord.x/uRes.x,1.-gl_FragCoord.y/uRes.y);float asp=uRes.x/uRes.y;
  vec4 la=layer(tA,tA2,cA,pA,rA,uv,asp);vec4 lb=uMix>0.?layer(tB,tB2,cB,pB,rB,uv,asp):la;
  vec2 cuv=vec2(uv.x,1.-uv.y);vec4 c1=texture2D(tC1,cuv),c2=texture2D(tC2,cuv);
@@ -632,6 +654,7 @@ void main(){vec2 uv=vec2(gl_FragCoord.x/uRes.x,1.-gl_FragCoord.y/uRes.y);float a
  /* once a chapter's words have passed, the picture is meant to be seen: thin the cloud over it */
  float clr=(1.-isSky)*(1.-clamp(uFog*1.6,0.,1.))*(1.-mix(uHide.x,uHide.y,m));
  float al=cov*(.46+.46*uDen)*(1.-.6*clr);
+ al=max(al,(1.-pres)*(1.-isSky));
  /* around a hole the cloud is thick */
  al=max(al,fr*(1.-pres)*(.55+.35*smoothstep(.3,.7,d)));
  vec3 cc=mix(uShd,uLit,clamp(.25+smoothstep(.35,.8,d2)*.6+sg*.5,0.,1.));
@@ -784,7 +807,7 @@ function toScreen(c, ia, mouse, t, px, py) {
   const asp = bw / bh; let sx = asp > ia ? 1 : asp / ia, sy = asp > ia ? ia / asp : 1;
   const z = c.z * (1 + .014 * Math.sin(t * .19)); sx /= z; sy /= z;
   let cx = c.x + mouse[0] * .012 / z + .004 * Math.sin(t * .13), cy = c.y + mouse[1] * .012 / z + .003 * Math.cos(t * .11);
-  cx = Math.min(Math.max(cx, sx / 2), 1 - sx / 2); cy = Math.min(Math.max(cy, sy / 2), 1 - sy / 2);
+  cx = sx < 1 ? Math.min(Math.max(cx, sx / 2), 1 - sx / 2) : .5; cy = sy < 1 ? Math.min(Math.max(cy, sy / 2), 1 - sy / 2) : .5;
   return [((px - cx) / sx + .5) * bw, ((py - cy) / sy + .5) * bh]; }
 
 /* ---------- places on the map ---------- */
@@ -803,7 +826,7 @@ function pins(c, show, t) {
   pinsOn = true; osm.style.visibility = 'visible'; osm.style.opacity = show * .75;
   pinEls.forEach((el, k) => { const P = PINS[k], [x, y] = toScreen(c, AR[MI], mouse, t, P.x, P.y);
     const inside = x > 16 && x < vw - 16 && y > 76 && y < vh - 16;
-    el.classList.toggle('on', !!P.home && c.f > .92); el.classList.toggle('flip', x > vw * .72);
+    el.classList.toggle('on', !!P.home && c.f > .92); el.classList.toggle('flip', x > Math.min(vw * .72, vw - 170));
     el.style.opacity = inside ? show * (P.home ? 1 : .85) : 0;
     el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`; }); }
 
@@ -881,7 +904,7 @@ function frame(now) {
     const [x, yy] = toScreen(c1, AR[1], mouse, t, PTS[k].x, PTS[k].y);
     const ap = Math.min(1, Math.max(0, (c1.p - 1.3 - k * .1) / .25));
     const inside = x > 16 && x < vw - 16 && yy > 76 && yy < vh - 16, on = c1.k === k && c1.f > .9;
-    el.classList.toggle('on', on); el.classList.toggle('flip', x > vw * .6);
+    el.classList.toggle('on', on); el.classList.toggle('flip', x > vw * .6); el.classList.toggle('up', yy > vh * .5);
     el.style.opacity = inside ? dv * ap * (c1.k >= 0 && !on ? .5 : 1) : 0;
     el.style.transform = `translate3d(${x.toFixed(2)}px,${yy.toFixed(2)}px,0)`; });
   const mv = st.A === MI ? 1 - (st.B !== MI ? st.mix : 0) : st.B === MI ? st.mix : 0;
