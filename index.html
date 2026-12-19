@@ -808,7 +808,7 @@ const first = load(0);
 const LIGHT = gl && BIG, OPEN = {n:0, of:1 + (LIGHT ? NS - 1 : 0) + 3 * (NS - 1), light:false};
 const step = (p, w = 1) => p.catch(e => console.warn('picture skipped', e)).then(() => { OPEN.n += w; });
 async function three(job, w) { const q = S.map((_, i) => i).slice(1); await Promise.all([0, 1, 2].map(async () => { while (q.length) await step(job(q.shift()), w); })); }
-const pictures = step(first).then(async () => { if (LIGHT) await three(i => load(i, true), 1); OPEN.light = true; await three(i => load(i), 3); });
+const pictures = Promise.all([step(first), LIGHT && three(i => load(i, true), 1)]).then(async () => { OPEN.light = true; await three(i => load(i), 3); });
 
 let Q = 1, bw = innerWidth, bh = innerHeight;
 function size() { const dpr = Math.min(devicePixelRatio || 1, TOUCH ? 2 : 2) * Q;
@@ -831,7 +831,7 @@ const PTS = [
   {x:.42,  y:.67,  img:'hs-plaza', t:'Up from the plaza', d:'Wide steps bring visitors straight from the street into the mall, past planted beds and shopfronts.'},
   {x:.539, y:.306, img:'hs-roof', t:'Three business floors', d:'75 offices and 48 clinics on the second to fourth floors, under planted roofs.'},
   {x:.789, y:.455, img:'hs-city', t:'Over the city', d:'2,180 m² of open terraces face the horizon, with El Sheikh Zayed spread out below.'}];
-$('#dots').innerHTML = PTS.map((p, k) => `<div class="dot"><b></b><span>${p.t}</span><i><img src="img/${p.img}.webp" alt="${p.t}" width="1080" height="720" decoding="async"><em class="mono">0${k + 1} / 0${PTS.length}</em><strong>${p.t}</strong><small>${p.d}</small></i></div>`).join('');
+$('#dots').innerHTML = PTS.map((p, k) => `<div class="dot"><b></b><span>${p.t}</span><i><img src="img/${p.img}.webp" alt="${p.t}" width="1080" height="720" decoding="async" fetchpriority="low"><em class="mono">0${k + 1} / 0${PTS.length}</em><strong>${p.t}</strong><small>${p.d}</small></i></div>`).join('');
 const dotEls = $$('.dot');
 function toScreen(c, ia, mouse, t, px, py) {
   const asp = bw / bh; let sx = asp > ia ? 1 : asp / ia, sy = asp > ia ? ia / asp : 1;
@@ -848,7 +848,7 @@ const PINS = [
   {x:.478, y:.70, t:'Al Shabab Road'},
   {x:.203, y:.571, t:'Waslet Dahshur Road'},
   {x:.862, y:.828, t:'26th of July Corridor'}];
-$('#pins').innerHTML = PINS.map(p => `<div class="dot${p.home ? ' home' : ''}"><b></b><span>${p.t}</span>${p.home ? '<i><img src="img/hs-approach.webp" alt="" width="720" height="480" decoding="async"><em class="mono">Al Mostakbal Road</em><strong>Steep Mall</strong><small>The highest point in El Sheikh Zayed.</small></i>' : ''}</div>`).join('');
+$('#pins').innerHTML = PINS.map(p => `<div class="dot${p.home ? ' home' : ''}"><b></b><span>${p.t}</span>${p.home ? '<i><img src="img/hs-approach.webp" alt="" width="720" height="480" decoding="async" fetchpriority="low"><em class="mono">Al Mostakbal Road</em><strong>Steep Mall</strong><small>The highest point in El Sheikh Zayed.</small></i>' : ''}</div>`).join('');
 const pinEls = $$('#pins .dot'), osm = $('#osm');
 let pinsOn = true;
 function pins(c, show, t) {
@@ -1052,8 +1052,8 @@ const go = () => {
   pictures.then(() => all = true);
   await new Promise(res => (function tick() {
     const now = performance.now(), dt = Math.min(.1, (now - last) / 1000); last = now;
-    /* on a very slow connection: after 25 seconds the light copies are enough, and the full ones finish behind the open page */
-    const ok = (all && OPEN.n >= OPEN.of) || (now - t1 > 25000 && OPEN.light) || now - t1 > 45000, to = ok ? 1 : Math.min(.97, OPEN.n / OPEN.of);
+    /* on a very slow connection: after 12 seconds the light copies are enough, and the full ones finish behind the open page */
+    const ok = (all && OPEN.n >= OPEN.of) || (now > 12000 && OPEN.light) || now > 45000, to = ok ? 1 : Math.min(.97, Math.max(OPEN.n / OPEN.of, OPEN.light ? now / 12400 : 0));
     shown = Math.max(shown, Math.min(to, shown + Math.min(.75 * dt, (to - shown) * (1 - Math.exp(-dt / .3)) + .02 * dt)));
     const x = (.1 + .9 * shown) * TOP, p = Math.round(shown * 100);
     done.style.clipPath = `inset(-20px ${(100 - x * 100).toFixed(2)}% -20px 0)`;
