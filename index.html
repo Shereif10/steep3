@@ -58,6 +58,25 @@ h2{text-wrap:balance}
 
 /* the hour of the day, bottom left */
 
+/* opening screen: a point climbs the ridge while the pictures arrive, then the clouds behind it part */
+html.js header,html.js #smooth-wrapper,html.js #dots,html.js #pins,html.js #rain,html.js #osm{visibility:hidden}
+#climb{position:fixed;inset:0;z-index:50;color:var(--ink);overflow:hidden;touch-action:none;transition:opacity .9s ease,visibility 0s .9s}
+#climb::before{content:"";position:absolute;inset:0;background:var(--cream);transition:opacity 1.6s ease}
+#climb.sky::before{opacity:.35}
+#climb.out{opacity:0;visibility:hidden;pointer-events:none}
+#climb .mark{position:absolute;left:50%;top:30%;width:clamp(170px,19vw,270px);aspect-ratio:3;transform:translate(-50%,-50%);background:currentColor;-webkit-mask:url(img/logoA-cream.png) center/contain no-repeat;mask:url(img/logoA-cream.png) center/contain no-repeat}
+#climb .hill{position:absolute;left:0;right:0;bottom:0;height:56%}
+#climb svg{position:absolute;inset:0;width:100%;height:100%;display:block;fill:none;stroke:currentColor;overflow:visible}
+#climb path{vector-effect:non-scaling-stroke;stroke-width:1.2}
+#climb .way{opacity:.22}
+#climb .done{stroke:var(--rust);clip-path:inset(-20px 100% -20px 0)}
+#climb .done path{stroke-width:2}
+#climb .pt{position:absolute;left:0;top:0;will-change:transform}
+#climb .pt::before{content:"";position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--rust);box-shadow:0 0 0 6px rgba(152,96,69,.18)}
+#climb .pt b{position:absolute;left:0;bottom:22px;transform:translateX(-50%);font:300 clamp(40px,5vw,72px)/1 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#climb .say0{position:absolute;left:var(--pad);bottom:max(26px,env(safe-area-inset-bottom))}
+@media(max-height:500px){#climb .mark{top:24%;width:150px}#climb .say0{left:auto;right:var(--pad)}}
+
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:24px;padding:18px var(--pad);color:var(--cream);transition:color .6s}
 header.ink{color:var(--ink)}
@@ -279,6 +298,14 @@ html:not(.sm) .ch{padding-top:22vh}
 </head>
 <body>
 <a class="skip" href="#intro">Skip to content</a>
+<div id="climb" role="progressbar" aria-label="Loading Steep Mall" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="mark"></div>
+  <div class="hill" aria-hidden="true"><svg class="way" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path/></svg><svg class="done" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path/></svg><div class="pt"><b>0</b></div></div>
+  <p class="mono say0">Climbing to the highest point</p>
+</div>
+<noscript><style>#climb{display:none}html.js header,html.js #smooth-wrapper{visibility:visible!important}</style></noscript>
+<script>/* whatever goes wrong, the page never stays shut */
+setTimeout(function(){document.documentElement.classList.remove('js');document.getElementById('climb').classList.add('out')},60000)</script>
 
 <div id="bg" aria-hidden="true"></div>
 <div id="rain" aria-hidden="true"></div>
@@ -736,7 +763,7 @@ const nextFrame = () => new Promise(r => { const k = setTimeout(r, 120); request
 const free = im => im.close && im.close();
 /* a picture goes to the graphics card in thin strips, one per frame, so a 4K upload never holds up the scroll */
 async function put(i, set, im) {
-  const w = im.width, h = im.height, STRIP = 192;
+  const w = im.width, h = im.height, STRIP = opened === Infinity ? 768 : 192;   /* bigger strips while the opening screen is up */
   const tex = GL2 && im.close ? gl.createTexture() : set[i];
   gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, tex);
   if (tex === set[i]) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); if (GL2) finish(); return; }
@@ -776,11 +803,12 @@ const shaders = !gl ? Promise.resolve(still()) : compiled([PC, PM]).then(() => {
   gl.uniform1i(U.tA, 0); gl.uniform1i(U.tB, 1); gl.uniform1i(U.tA2, 2); gl.uniform1i(U.tB2, 3); gl.uniform1i(U.tC1, 4); gl.uniform1i(U.tC2, 5);
   ready = true; }).catch(e => { console.warn('background falls back to still pictures', e); still(); });
 const first = load(0);
-/* then a light copy of every picture, so a quick jump down the page never meets an empty cloud,
-   and after that the full one, nearest to where the visitor is first */
-first.then(async () => { if (gl && BIG) for (let i = 1; i < NS; i += 3) await Promise.all([i, i + 1, i + 2].filter(k => k < NS).map(k => load(k, true)));
-  const left = S.map((_, i) => i).slice(1);
-  while (left.length) { const at = Math.max(0, lastDom); left.sort((a, b) => Math.abs(a - at - .1) - Math.abs(b - at - .1)); await load(left.shift()); } });
+/* the page opens once every picture is here: first a light copy of each, so a slow connection has something to open with,
+   then the full ones, three at a time in scroll order */
+const LIGHT = gl && BIG, OPEN = {n:0, of:1 + (LIGHT ? NS - 1 : 0) + 3 * (NS - 1), light:false};
+const step = (p, w = 1) => p.catch(e => console.warn('picture skipped', e)).then(() => { OPEN.n += w; });
+async function three(job, w) { const q = S.map((_, i) => i).slice(1); await Promise.all([0, 1, 2].map(async () => { while (q.length) await step(job(q.shift()), w); })); }
+const pictures = step(first).then(async () => { if (LIGHT) await three(i => load(i, true), 1); OPEN.light = true; await three(i => load(i), 3); });
 
 let Q = 1, bw = innerWidth, bh = innerHeight;
 function size() { const dpr = Math.min(devicePixelRatio || 1, TOUCH ? 2 : 2) * Q;
@@ -805,8 +833,6 @@ const PTS = [
   {x:.789, y:.455, img:'hs-city', t:'Over the city', d:'2,180 m² of open terraces face the horizon, with El Sheikh Zayed spread out below.'}];
 $('#dots').innerHTML = PTS.map((p, k) => `<div class="dot"><b></b><span>${p.t}</span><i><img src="img/${p.img}.webp" alt="${p.t}" width="1080" height="720" decoding="async"><em class="mono">0${k + 1} / 0${PTS.length}</em><strong>${p.t}</strong><small>${p.d}</small></i></div>`).join('');
 const dotEls = $$('.dot');
-/* unpack the card pictures ahead of time, so the first card opens without a hitch */
-addEventListener('load', () => setTimeout(() => $$('#dots img, #pins img').reduce((p, im) => p.then(() => im.decode().catch(() => {})), Promise.resolve()), 1500));
 function toScreen(c, ia, mouse, t, px, py) {
   const asp = bw / bh; let sx = asp > ia ? 1 : asp / ia, sy = asp > ia ? ia / asp : 1;
   const z = c.z * (1 + .014 * Math.sin(t * .19)); sx /= z; sy /= z;
@@ -835,7 +861,7 @@ function pins(c, show, t) {
     el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`; }); }
 
 /* ---------- the loop ---------- */
-let smoother = null, mouse = [0, 0], mt = [0, 0], intro = RM ? 0 : 1, t0 = performance.now(), lastDom = -1, topK = 0, lastClock = '', lastVeil = '';
+let smoother = null, mouse = [0, 0], mt = [0, 0], intro = RM ? 0 : 1, t0 = performance.now(), lastDom = -1, topK = 0, lastClock = '', lastVeil = '', opened = Infinity;
 const root = document.documentElement;
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mt = [(e.clientX / vw - .5), (e.clientY / vh - .5)]; }, {passive:true});
 const rainEl = $('#rain'), header = $('#top'), navA = $$('header nav a'), bar = $('#bar');
@@ -847,7 +873,7 @@ function frame(now) {
   if (lastNow) { ema += (Math.min(now - lastNow, 60) - ema) * .05; }
   const dt = lastNow ? Math.min(now - lastNow, 60) / 1000 : .016, chase = tau => RM ? 1 : 1 - Math.exp(-dt / tau);
   lastNow = now;
-  if (now - t0 > 2500 && --coolQ < 0) {
+  if (now - opened > 2500 && --coolQ < 0) {
     if (ema > 22 && Q > .6) { Q = Math.max(.6, Q - .1); size(); coolQ = 90; }
     else if (ema < 12 && Q < 1) { Q = Math.min(1, Q + .1); size(); coolQ = 600; } }
   const km = chase(.32); mouse[0] += (mt[0] - mouse[0]) * km; mouse[1] += (mt[1] - mouse[1]) * km;
@@ -999,13 +1025,45 @@ addEventListener('load', () => ScrollTrigger.refresh());
 textMotion();
 gsap.ticker.add(() => frame(performance.now()));
 const go = () => {
+  opened = performance.now(); ema = 16; $('#climb').classList.add('out');
   document.documentElement.classList.remove('js');
   if (RM) { intro = 0; return; }
   const o = {v:1}; gsap.to(o, {v:0, duration:3.2, ease:'power2.inOut', onUpdate:() => intro = o.v});
   gsap.from('header, #hero .cue', {y:-16, autoAlpha:0, duration:1.1, ease:'power2.out', delay:2});
   gsap.from('#hero .sub > *', {y:40, autoAlpha:0, filter:'blur(10px)', duration:1.4, ease:'power3.out', stagger:.16, delay:1.6});
 };
-Promise.race([first, shaders.then(() => new Promise(r => setTimeout(r, 4000)))]).then(go);
+
+/* ---------- opening screen ---------- */
+(async () => {
+  const el = $('#climb'), hill = $('#climb .hill'), done = $('#climb .done'), pt = $('#climb .pt'), num = $('#climb .pt b');
+  /* the ridge line: a slow start, a shoulder half way, then the top, where the point arrives at 100 */
+  const TOP = .84, sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const rise = x => .8 - .2 * sm(0, .42, x) - .34 * sm(.38, TOP, x) + .1 * sm(TOP, 1.1, x) + .008 * Math.sin(x * 31);
+  const d = 'M' + Array.from({length:161}, (_, i) => `${(i * 6.25).toFixed(1)} ${(rise(i / 160) * 1000).toFixed(1)}`).join('L');
+  $$('#climb path').forEach(p => p.setAttribute('d', d));
+  /* nothing scrolls until the page is open */
+  const stop = e => { if (e.type !== 'keydown' || [' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); } };
+  const EV = ['wheel', 'touchmove', 'keydown']; EV.forEach(n => addEventListener(n, stop, {passive:false, capture:true}));
+  if (smoother) smoother.paused(true);
+  const t1 = performance.now(), cards = $$('#dots img, #pins img'); let all = false, shown = 0, last = t1; OPEN.of += cards.length + 1;
+  cards.forEach(im => step(im.decode()));
+  if (document.fonts) step(document.fonts.ready); else OPEN.n++;
+  shaders.then(() => gl && setTimeout(() => el.classList.add('sky'), 300));
+  pictures.then(() => all = true);
+  await new Promise(res => (function tick() {
+    const now = performance.now(), dt = Math.min(.1, (now - last) / 1000); last = now;
+    /* on a very slow connection: after 25 seconds the light copies are enough, and the full ones finish behind the open page */
+    const ok = (all && OPEN.n >= OPEN.of) || (now - t1 > 25000 && OPEN.light) || now - t1 > 45000, to = ok ? 1 : Math.min(.97, OPEN.n / OPEN.of);
+    shown = Math.max(shown, Math.min(to, shown + Math.min(.75 * dt, (to - shown) * (1 - Math.exp(-dt / .3)) + .02 * dt)));
+    const x = (.1 + .9 * shown) * TOP, p = Math.round(shown * 100);
+    done.style.clipPath = `inset(-20px ${(100 - x * 100).toFixed(2)}% -20px 0)`;
+    pt.style.transform = `translate(${x * hill.clientWidth}px,${rise(x) * hill.clientHeight}px)`;
+    if (num.textContent !== '' + p) { num.textContent = p; el.setAttribute('aria-valuenow', p); }
+    if (shown >= .9995) res(); else requestAnimationFrame(tick); })());
+  await new Promise(r => setTimeout(r, 350));
+  EV.forEach(n => removeEventListener(n, stop, {capture:true})); if (smoother) smoother.paused(false);
+  go();
+})();
 </script>
 </body>
 </html>
