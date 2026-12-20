@@ -452,11 +452,11 @@ $('#list').innerHTML = SP.map(s => `<li><a href="#contact" data-k="${s.k}"><span
    dap: sunlight moving through trees,
    shade (darkening behind the text, at x = sx), motes (dust in the light), night (city lights flicker), fog: placeholder colour. */
 const S = [
-  {id:'hero',     h:29.2, img:'ent-sun',     p:'ent-sun-p',     z:[1.0,1.1],  c:[[.5,.5],[.5,.46]],   m:[[.44,.5],[.44,.47]], desat:0, haze:0, bank:[0,0], shade:0,   sx:.5,  motes:0, night:0,  fog:[.93,.8,.68], ink:0, v:0, label:'Steep'},
-  {id:'ridge',    h:29,   img:'hill-sunset', p:'hill-sunset-p', z:[1.0,1.06], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:0, bank:[0,0], shade:0,   sx:.15, motes:0, night:0,  fog:[.94,.8,.68], ink:0, v:0, label:'From above'},
+  {id:'hero',     h:29.2, img:'ent-sun', mask:1,     p:'ent-sun-p',     z:[1.0,1.1],  c:[[.5,.5],[.5,.46]],   m:[[.44,.5],[.44,.47]], desat:0, haze:0, bank:[0,0], shade:0,   sx:.5,  motes:0, night:0,  fog:[.93,.8,.68], ink:0, v:0, label:'Steep'},
+  {id:'ridge',    h:29,   img:'hill-sunset', mask:1, p:'hill-sunset-p', z:[1.0,1.06], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:0, bank:[0,0], shade:0,   sx:.15, motes:0, night:0,  fog:[.94,.8,.68], ink:0, v:0, label:'From above'},
   {id:'location', h:22,   img:'map',                            z:[1.2,1.7], c:[[.5,.43],[.5,.36]],  m:[[.52,.45],[.43,.4]], desat:0, haze:0, bank:[0,0], shade:.42, sx:.12, motes:0, night:0,  fog:[.16,.22,.29], ink:0, v:0, label:'Location'},
-  {id:'spaces',   h:21.5, img:'hill-night',  p:'hill-night-p',  z:[1.0,1.08], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:0, bank:[0,0], shade:.74, sx:.78, motes:0, night:.6, fog:[.1,.11,.18],  ink:0, v:0, label:'Levels'},
-  {id:'contact',  h:22,   img:'ent-night',   p:'ent-night-p',   z:[1.0,1.08], c:[[.5,.5],[.5,.48]],   m:[[.44,.5],[.44,.5]],  desat:0, haze:0, bank:[0,0], shade:.62, sx:.5,  motes:0, night:.4, fog:[.1,.11,.18],  ink:0, v:0, label:'Contact'}];
+  {id:'spaces',   h:21.5, img:'hill-night', mask:1,  p:'hill-night-p',  z:[1.0,1.08], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:0, bank:[0,0], shade:.74, sx:.78, motes:0, night:.6, fog:[.1,.11,.18],  ink:0, v:0, label:'Levels'},
+  {id:'contact',  h:22,   img:'ent-night', mask:1,   p:'ent-night-p',   z:[1.0,1.08], c:[[.5,.5],[.5,.48]],   m:[[.44,.5],[.44,.5]],  desat:0, haze:0, bank:[0,0], shade:.62, sx:.5,  motes:0, night:.4, fog:[.1,.11,.18],  ink:0, v:0, label:'Contact'}];
 const NS = S.length;
 
 /* ---------- one day, from the top of the page to the bottom ----------
@@ -502,7 +502,7 @@ let MAXY = 1, RG = 0, LG = 0;
 const TOUR0 = 2.0, SEG = 1.42, MV = .82;
 const maxY = () => Math.max(1, (SMC && document.documentElement.classList.contains('sm') ? SMC.offsetHeight : document.documentElement.scrollHeight) - vh);
 function measure() {
-  vh = innerHeight; vw = innerWidth; W = vh * .34; MAXY = maxY();
+  vh = innerHeight; vw = innerWidth; W = vh * .45; MAXY = maxY();
   /* each picture turns into the next while the bank of cloud between them fills the screen */
   B = veils.map(v => docTop(v) + v.offsetHeight / 2 - vh / 2);
   R = S.map((s, i) => {
@@ -566,7 +566,7 @@ function state(y) {
   if (k > 0 && y < B[k - 1] + W) { A = k - 1; Bi = k; mix = (y - (B[k - 1] - W)) / (2 * W); }
   else if (k < B.length && y > B[k] - W) { A = k; Bi = k + 1; mix = (y - (B[k] - W)) / (2 * W); }
   mix = Math.min(1, Math.max(0, mix));
-  const fog = A === Bi || type ? 0 : .3 * Math.sin(Math.PI * mix);
+  const fog = A === Bi || type ? 0 : Math.sin(Math.PI * mix);
   return {A, B: Bi, mix, type, fog, dom: mix < .5 ? A : Bi};
 }
 
@@ -591,12 +591,14 @@ uniform vec4 cA,cB,pA,pB,qA,qB,rA,rB;uniform vec3 uSkyT,uSkyH,uLit,uShd,uTint,uS
 ${NOISE}vec3 sky(vec2 uv){vec3 c=mix(uSkyT,uSkyH,smoothstep(0.,.85,uv.y));
  c+=uSunC*exp(-4.*length((uv-uSun.xy)*vec2(1.4,1.)))*uSun.z*.5;return c;}
 vec3 grade(vec3 c){return c*mix(vec3(1.),uTint,.7)*uExp;}
-vec4 layer(sampler2D t,sampler2D t2,vec4 c,vec4 p,vec4 r,vec2 uv,float asp){
+vec4 layer(sampler2D t,sampler2D t2,vec4 c,vec4 p,vec4 r,vec2 uv,float asp,out float sk){sk=0.;
  float ia=c.w;vec2 span=asp>ia?vec2(1.,ia/asp):vec2(asp/ia,1.);
  float z=c.x*(1.+.014*sin(uT*.19));span/=z;
  vec2 ce=c.yz+uMouse*.012/z+vec2(.004*sin(uT*.13),.003*cos(uT*.11));
  if(p.x<.5)ce=vec2(span.x<1.?clamp(ce.x,span.x*.5,1.-span.x*.5):.5,span.y<1.?clamp(ce.y,span.y*.5,1.-span.y*.5):.5);
  vec2 iuv=ce+(uv-.5)*span;vec4 col=texture2D(t,iuv,-.5);
+ /* the sky of this picture, where the cloud is free to gather */
+ if(r.w>.5)sk=texture2D(t2,clamp(iuv,0.,1.)).r;
  /* a light sharpen at the size of a screen pixel, held back where the edge is already strong */
  vec2 px=span/uRes;vec3 s1=texture2D(t,iuv+vec2(px.x,0.),-.5).rgb,s2=texture2D(t,iuv-vec2(px.x,0.),-.5).rgb,s3=texture2D(t,iuv+vec2(0.,px.y),-.5).rgb,s4=texture2D(t,iuv-vec2(0.,px.y),-.5).rgb;
  vec3 hi=max(max(s1,s2),max(s3,s4)),lw=min(min(s1,s2),min(s3,s4));
@@ -634,11 +636,12 @@ vec4 layer(sampler2D t,sampler2D t2,vec4 c,vec4 p,vec4 r,vec2 uv,float asp){
   ed=mix(1.,smoothstep(.0,.15,ey)*(1.-smoothstep(.85,1.,ey)),smoothstep(1.02,1.12,span.y));}
  return vec4(grade(o),ed);}
 void main(){vec2 uv=vec2(gl_FragCoord.x/uRes.x,1.-gl_FragCoord.y/uRes.y);float asp=uRes.x/uRes.y;
- vec4 la=layer(tA,tA2,cA,pA,rA,uv,asp);vec4 lb=uMix>0.?layer(tB,tB2,cB,pB,rB,uv,asp):la;
+ float skA,skB;vec4 la=layer(tA,tA2,cA,pA,rA,uv,asp,skA);vec4 lb=la;skB=skA;if(uMix>0.)lb=layer(tB,tB2,cB,pB,rB,uv,asp,skB);
  vec2 cuv=vec2(uv.x,1.-uv.y);vec4 c1=texture2D(tC1,cuv),c2=texture2D(tC2,cuv);
  float n=c2.r;
+ float skm=0.;
  float m=uType>.5?smoothstep(0.,1.,uMix):smoothstep(.3,.7,uMix+(n-.5)*.5);
- vec3 col=mix(la.rgb,lb.rgb,m);float pres=mix(la.a,lb.a,m);
+ vec3 col=mix(la.rgb,lb.rgb,m);skm=mix(skA,skB,m);float pres=mix(la.a,lb.a,m);
  float fr=step(1.5,pA.x)*(1.-m)+step(1.5,pB.x)*m;
  float isSky=min(1.,mix(pA.x,pB.x,m));
  /* the hour shows in the top of the frame and in the light of the sun or moon, even over a picture */
@@ -652,12 +655,12 @@ void main(){vec2 uv=vec2(gl_FragCoord.x/uRes.x,1.-gl_FragCoord.y/uRes.y);float a
  float d1=c1.r;
  float d2=c1.g;
  float d=mix(d1,d2,.35);
- float bias=.22*(1.-smoothstep(0.,.55,uv.y))+.12*pow(abs(uv.x-.5)*2.,2.);
- float lo=.68-uDen*.44;
+ float bias=.22*(1.-smoothstep(0.,.55,uv.y))*skm+.12*pow(abs(uv.x-.5)*2.,2.);
+ float lo=.68-uDen*.44-.2*skm;
  float cov=smoothstep(lo,lo+.24,d+bias);
  /* once a chapter's words have passed, the picture is meant to be seen: thin the cloud over it */
  float clr=(1.-isSky)*(1.-clamp(uFog*1.6,0.,1.))*(1.-mix(uHide.x,uHide.y,m));
- float al=cov*(.46+.46*uDen)*(1.-.6*clr)*.45;
+ float al=cov*(.46+.46*uDen)*(1.-.6*clr*(1.-skm))*mix(.1,1.45,skm);
  al=max(al,(1.-pres)*(1.-isSky));
  /* around a hole the cloud is thick */
  al=max(al,fr*(1.-pres)*(.55+.35*smoothstep(.3,.7,d)));
@@ -665,7 +668,7 @@ void main(){vec2 uv=vec2(gl_FragCoord.x/uRes.x,1.-gl_FragCoord.y/uRes.y);float a
  cc=mix(cc,uSunC,clamp(sg*cov*(1.-cov)*3.,0.,.7));
  /* low wisps that pass closer and faster */
  float w=c2.b;
- float wa=smoothstep(.52,.8,w)*(.18+.3*uDen)*(1.-.55*clr)*.5;
+ float wa=smoothstep(.52,.8,w)*(.18+.3*uDen)*(1.-.55*clr*(1.-skm))*mix(.18,1.,skm);
  /* the sea of cloud under the first picture, and the thick cloud between pictures */
  float bank=max(mix(qA.x,qB.x,m),uSea);float sea=0.;
  if(bank>0.){float e=1.-bank;float yy=uv.y+(d-.5)*.26+.03*sin(uv.x*6.+uT*.3);sea=smoothstep(e-.06,e+.12,yy);}
@@ -721,7 +724,7 @@ if (gl) try {
     [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(w => gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE));
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     TX[i] = t;
-    if (s.pair) { const t2 = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t2);
+    if (s.pair || s.mask) { const t2 = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t2);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([...fc, 255]));
       [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(w => gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE));
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -769,7 +772,7 @@ async function load(i, light) {
   if (im) { const ar = (im.naturalWidth || im.width) / (im.naturalHeight || im.height);
     if (gl) { await put(i, TX, im); free(im); } else fb[i].appendChild(im);
     AR[i] = ar; TALL[i] = tall; loaded[i] = true; }
-  if (S[i].pair && gl) { const im2 = await img(src(S[i].pair)); if (im2) { await put(i, TX2, im2); free(im2); loaded2[i] = true; } } }
+  if (S[i].mask && gl) { const im2 = await img(`img/${tall ? S[i].p : S[i].img}-m.webp`); if (im2) { await put(i, TX2, im2); free(im2); loaded2[i] = true; } } }
 let fb = [], tintEl = null, ready = false;
 function still() { gl = null; ready = true; fb = S.map(() => { const d = document.createElement('div'); d.className = 'fb'; bg.appendChild(d); return d; }); cvs.remove(); bg.style.background = '#EDE7D1'; tintEl = document.createElement('div'); tintEl.className = 'tint'; bg.appendChild(tintEl); }
 const shaders = !gl ? Promise.resolve(still()) : compiled([PC, PM]).then(() => {
@@ -863,7 +866,7 @@ function frame(now) {
   /* the hour of the day at this point of the page */
   const hr = hourAt(y), P = pal(hr);
   /* the cloud breathes between light and heavy as you scroll, on top of the hour's own amount */
-  const den = .06 + .05 * Math.sin(y / vh * 1.15);
+  const den = .42 + .1 * Math.sin(y / vh * 1.15);
   const fog = Math.max(st.fog, intro);
   const sa = S[st.A], sb = S[st.B];
   const bt = i => { const [a, b] = R[i]; const l = Math.min(1, Math.max(0, (y - a) / (b - a)) / .62); return l * l * (3 - 2 * l); };
@@ -894,8 +897,8 @@ function frame(now) {
     gl.uniform4f(U.cA, ca.z, ca.x, ca.y, AR[st.A]); gl.uniform4f(U.cB, cb.z, cb.x, cb.y, AR[st.B]);
     gl.uniform4f(U.pA, sa.sky || 0, sa.desat * (1 - ca.t * .55), sa.haze, sa.night);
     gl.uniform4f(U.pB, sb.sky || 0, sb.desat * (1 - cb.t * .55), sb.haze, sb.night);
-    gl.uniform4f(U.rA, RM ? 0 : sa.dap || 0, sa.pair ? sa.pm : 0, pairAt(st.A, y), 0);
-    gl.uniform4f(U.rB, RM ? 0 : sb.dap || 0, sb.pair ? sb.pm : 0, pairAt(st.B, y), 0);
+    gl.uniform4f(U.rA, RM ? 0 : sa.dap || 0, sa.pair ? sa.pm : 0, pairAt(st.A, y), loaded2[st.A] ? 1 : 0);
+    gl.uniform4f(U.rB, RM ? 0 : sb.dap || 0, sb.pair ? sb.pm : 0, pairAt(st.B, y), loaded2[st.B] ? 1 : 0);
     gl.uniform4f(U.qA, bankA, dim(st.A), sa.sx, RM ? 0 : sa.motes); gl.uniform4f(U.qB, bankB, dim(st.B), sb.sx, RM ? 0 : sb.motes);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   } else {
