@@ -114,7 +114,7 @@ section{position:relative}
 .go:active{transform:scale(.97)}
 
 /* 0. above the clouds */
-#hero{height:100vh;height:100svh;color:var(--cream)}
+#hero{height:100vh;height:100svh;color:var(--ink)}
 #hero .sub{position:absolute;left:var(--pad);bottom:clamp(24px,5vh,48px);max-width:34ch}
 #hero .cue{position:absolute;right:var(--pad);bottom:clamp(24px,5vh,48px);display:flex;align-items:center;gap:14px;min-height:44px;text-decoration:none}
 #hero .cue svg{width:22px;height:22px;animation:spin 9s linear infinite}
@@ -226,7 +226,7 @@ html:not(.sm) .ch{padding-top:22vh}
 .ins.c{top:118vh;left:calc(var(--pad) + 14vw);width:min(27vw,420px);aspect-ratio:3/2}
 .ch .pw,.ch>.blk{z-index:2}
 #hero .sub{max-width:min(900px,70vw)}
-#hero .hl{font:300 clamp(40px,5.4vw,92px)/.98 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.005em;margin:16px 0 18px;}
+#hero .hl{font:300 clamp(40px,5.4vw,92px)/.98 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.005em;margin:16px 0 18px;text-shadow:0 0 40px rgba(255,250,240,.6)}
 #hero .hl span{display:block;font-size:.45em;letter-spacing:.02em}#hero .hl span+b+span{font-size:.4em;margin-top:.5em}#hero .hl b{display:block}
 .list h3{font-size:clamp(26px,2.4vw,40px)!important}
 .list a{min-height:100px}
@@ -277,7 +277,7 @@ html:not(.sm) .ch{padding-top:22vh}
   .list .sale{display:none}#hero .hl{font-size:34px;margin:8px 0 10px}#contact .big,.ct .big{font-size:56px;margin:12px 0 6px}}
 /* ===== client comments: the building is the hero, words sit in its shade, points open on click ===== */
 #shade{position:absolute;inset:0;background:linear-gradient(transparent 46%,rgba(24,16,12,.5) 70%,rgba(24,16,12,.82))}
-header::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(24,16,12,.42),transparent)}
+header:not(.ink)::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(24,16,12,.42),transparent)}
 .ch .blk::before,#spaces .blk::before,#location .blk::before{background:none}
 #hero .hl{font-size:clamp(34px,4.6vw,80px);margin:12px 0 0}
 #ridge{overflow-x:clip}
@@ -435,7 +435,7 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOUCH = matchMedia('(pointer: coarse)').matches;
 /* how many pixels the screen really needs: the 4K render on large or sharp screens, and always for the ridge, where the camera zooms in */
 const NEED = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2);
-const BIG = NEED > 900, HUGE = NEED > 1700, K4 = new Set(['hill-sunset', 'ent-sun', 'hill-night', 'ent-night', 'map']);
+const BIG = NEED > 900, HUGE = NEED > 1700, K4 = new Set(['hill-sunset', 'hero-sun', 'ent-sun', 'hill-night', 'ent-night', 'map']);
 
 /* ---------- content ---------- */
 const SP = [
@@ -452,10 +452,10 @@ $('#list').innerHTML = SP.map(s => `<li><a href="#contact" data-k="${s.k}"><span
    dap: sunlight moving through trees,
    shade (darkening behind the text, at x = sx), motes (dust in the light), night (city lights flicker), fog: placeholder colour. */
 const S = [
-  {id:'hero',     h:29.2, img:'ent-sun', mask:1,     p:'ent-sun-p',     z:[1.0,1.1],  c:[[.5,.5],[.5,.46]],   m:[[.44,.5],[.44,.47]], desat:0, haze:0, bank:[.34,1.05], shade:0,   sx:.5,  motes:0, night:0,  fog:[.93,.8,.68], ink:0, v:.12, label:'Steep'},
-  {id:'ridge',    h:29,   img:'hill-sunset', mask:1, p:'hill-sunset-p', z:[1.0,1.06], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.04, bank:[0,0], shade:0,   sx:.15, motes:0, night:0,  fog:[.94,.8,.68], ink:0, v:.12, label:'From above'},
-  {id:'location', h:22,   img:'map',                            z:[1.2,1.7], c:[[.5,.43],[.5,.36]],  m:[[.52,.45],[.43,.4]], desat:0, haze:.02, bank:[0,0], shade:.42, sx:.12, motes:0, night:0,  fog:[.16,.22,.29], ink:0, v:.12, label:'Location'},
-  {id:'spaces',   h:21.5, img:'hill-night', mask:1,  p:'hill-night-p',  z:[1.0,1.08], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.02, bank:[0,0], shade:.74, sx:.78, motes:0, night:.6, fog:[.1,.11,.18],  ink:0, v:.12, label:'Levels'},
+  {id:'hero',     h:7,    img:'hero-sun', sky:1, z:[.92,.8], c:[[.52,.5],[.52,.4]], m:[[.5,.5],[.5,.42]], desat:.2, haze:0, bank:[.36,1.1], shade:0, sx:.5, motes:0, night:0, fog:[.93,.9,.83], ink:1, v:0, label:'Steep'},
+  {id:'ridge',    h:7.6,   img:'hill-sunset', mask:1, p:'hill-sunset-p', z:[1.0,1.06], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.04, bank:[0,0], shade:0,   sx:.15, motes:0, night:0,  fog:[.94,.8,.68], ink:0, v:.18, label:'From above'},
+  {id:'location', h:20.8,   img:'map',                            z:[1.2,1.7], c:[[.5,.43],[.5,.36]],  m:[[.52,.45],[.43,.4]], desat:0, haze:.02, bank:[0,0], shade:.42, sx:.12, motes:0, night:0,  fog:[.16,.22,.29], ink:0, v:.18, label:'Location'},
+  {id:'spaces',   h:21.5, img:'hill-night', mask:1,  p:'hill-night-p',  z:[1.0,1.08], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.02, bank:[0,0], shade:.74, sx:.78, motes:0, night:.6, fog:[.1,.11,.18],  ink:0, v:.18, label:'Levels'},
   {id:'contact',  h:22,   img:'ent-night', mask:1,   p:'ent-night-p',   z:[1.0,1.08], c:[[.5,.5],[.5,.48]],   m:[[.44,.5],[.44,.5]],  desat:0, haze:.05, bank:[.12,.4], shade:.62, sx:.5,  motes:0, night:.4, fog:[.1,.11,.18],  ink:0, v:.22, label:'Contact'}];
 const NS = S.length;
 
@@ -548,7 +548,7 @@ function cam(i, y) {
   if (S[i].id === 'location') return mapCam(y);
   const s = S[i], [a, b] = R[i], t = ease(Math.min(1, Math.max(0, (y - a) / (b - a))));
   if (TALL[i]) return {z:1 + .05 * t, x:.5, y:.42, t};
-  const nar = narrow(), h0 = fit(AR[i], .8), Z = nar && s.sky ? [h0, h0 * .9] : s.z, z = lerp(Z[0], Z[1], t);
+  const nar = narrow(), h0 = fit(AR[i], .64), Z = nar && s.sky ? [h0, h0 * .9] : s.z, z = lerp(Z[0], Z[1], t);
   if (s.f) { /* a framed picture: put its centre where f says on screen */
     const F = nar && s.mf ? s.mf : s.f, ia = AR[i], asp = vw / vh;
     const spx = (asp > ia ? 1 : asp / ia) / z, spy = (asp > ia ? ia / asp : 1) / z;
@@ -866,7 +866,7 @@ function frame(now) {
   /* the hour of the day at this point of the page */
   const hr = hourAt(y), P = pal(hr);
   /* the cloud breathes between light and heavy as you scroll, on top of the hour's own amount */
-  const den = Math.min(.95, Math.max(.12, P.den + .12 + .1 * Math.sin(y / vh * 1.15)));
+  const den = Math.min(.95, Math.max(.12, P.den + .2 + .1 * Math.sin(y / vh * 1.15)));
   const fog = Math.max(st.fog, intro);
   const sa = S[st.A], sb = S[st.B];
   const bt = i => { const [a, b] = R[i]; const l = Math.min(1, Math.max(0, (y - a) / (b - a)) / .62); return l * l * (3 - 2 * l); };
@@ -916,7 +916,7 @@ function frame(now) {
     if (vw <= 700) { const half = Math.min(320, vw * .84) / 2 + 12; el.style.setProperty('--dx', `${(Math.min(vw - half, Math.max(half, x)) - x).toFixed(1)}px`); }
     el.style.visibility = inside ? 'visible' : 'hidden'; el.style.opacity = dv * (open >= 0 && !on ? .45 : 1);
     el.style.transform = `translate3d(${x.toFixed(2)}px,${yy.toFixed(2)}px,0)`; });
-  const foot = i => i < 2 || (i === 3 && narrow()) ? 1 : 0; shade.style.opacity = (foot(st.A) * (1 - (st.A === st.B ? 0 : st.mix)) + (st.A === st.B ? 0 : foot(st.B) * st.mix)) * (1 - intro);
+  const foot = i => i === 1 || (i === 3 && narrow()) ? 1 : 0; shade.style.opacity = (foot(st.A) * (1 - (st.A === st.B ? 0 : st.mix)) + (st.A === st.B ? 0 : foot(st.B) * st.mix)) * (1 - intro);
   const mv = st.A === MI ? 1 - (st.B !== MI ? st.mix : 0) : st.B === MI ? st.mix : 0;
   pins(st.A === MI ? ca : cb, mv * (1 - Math.min(1, fog * 1.4)), t);
   /* header and bar follow the scene */
