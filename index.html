@@ -452,7 +452,7 @@ $('#list').innerHTML = SP.map(s => `<li><a href="#contact" data-k="${s.k}"><span
    dap: sunlight moving through trees,
    shade (darkening behind the text, at x = sx), motes (dust in the light), night (city lights flicker), fog: placeholder colour. */
 const S = [
-  {id:'hero',     h:7,    img:'hero-sun', sky:1, z:[.92,.8], c:[[.52,.5],[.52,.4]], m:[[.5,.5],[.5,.42]], desat:.2, haze:0, bank:[.36,1.1], shade:0, sx:.5, motes:0, night:0, fog:[.93,.9,.83], ink:1, v:0, label:'Steep'},
+  {id:'hero',     h:7,    img:'hero-sun', sky:1, z:[.92,.8], c:[[.52,.5],[.52,.4]], m:[[.5,.5],[.5,.42]], desat:.2, haze:0, bank:[.24,.78], shade:0, sx:.5, motes:0, night:0, fog:[.93,.9,.83], ink:1, v:0, label:'Steep'},
   {id:'ridge',    h:7.6,   img:'hill-sunset', mask:1, p:'hill-sunset-p', z:[1.0,1.06], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.04, bank:[0,0], shade:0,   sx:.15, motes:0, night:0,  fog:[.94,.8,.68], ink:0, v:.18, label:'From above'},
   {id:'location', h:20.8,   img:'map',                            z:[1.2,1.7], c:[[.5,.43],[.5,.36]],  m:[[.52,.45],[.43,.4]], desat:0, haze:.02, bank:[0,0], shade:.42, sx:.12, motes:0, night:0,  fog:[.16,.22,.29], ink:0, v:.18, label:'Location'},
   {id:'spaces',   h:21.5, img:'hill-night', mask:1,  p:'hill-night-p',  z:[1.0,1.08], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.02, bank:[0,0], shade:.74, sx:.78, motes:0, night:.6, fog:[.1,.11,.18],  ink:0, v:.18, label:'Levels'},
@@ -502,7 +502,7 @@ let MAXY = 1, RG = 0, LG = 0;
 const TOUR0 = 2.0, SEG = 1.42, MV = .82;
 const maxY = () => Math.max(1, (SMC && document.documentElement.classList.contains('sm') ? SMC.offsetHeight : document.documentElement.scrollHeight) - vh);
 function measure() {
-  vh = innerHeight; vw = innerWidth; W = vh * .45; MAXY = maxY();
+  vh = innerHeight; vw = innerWidth; W = vh * .48;   /* no more than half a screen, so the first picture starts clear */ MAXY = maxY();
   /* each picture turns into the next while the bank of cloud between them fills the screen */
   B = veils.map(v => docTop(v) + v.offsetHeight / 2 - vh / 2);
   R = S.map((s, i) => {
@@ -566,7 +566,7 @@ function state(y) {
   if (k > 0 && y < B[k - 1] + W) { A = k - 1; Bi = k; mix = (y - (B[k - 1] - W)) / (2 * W); }
   else if (k < B.length && y > B[k] - W) { A = k; Bi = k + 1; mix = (y - (B[k] - W)) / (2 * W); }
   mix = Math.min(1, Math.max(0, mix));
-  const fog = A === Bi || type ? 0 : Math.sin(Math.PI * mix);
+  const fog = A === Bi || type ? 0 : Math.pow(Math.sin(Math.PI * mix), .6);
   return {A, B: Bi, mix, type, fog, dom: mix < .5 ? A : Bi};
 }
 
@@ -866,7 +866,8 @@ function frame(now) {
   /* the hour of the day at this point of the page */
   const hr = hourAt(y), P = pal(hr);
   /* the cloud breathes between light and heavy as you scroll, on top of the hour's own amount */
-  const den = Math.min(.95, Math.max(.12, P.den + .2 + .1 * Math.sin(y / vh * 1.15)));
+  const onHero = st.A === 0 ? 1 - (st.B !== 0 ? st.mix : 0) : 0;
+  const den = Math.min(.95, Math.max(.12, P.den + .2 - .16 * onHero + .1 * Math.sin(y / vh * 1.15)));
   const fog = Math.max(st.fog, intro);
   const sa = S[st.A], sb = S[st.B];
   const bt = i => { const [a, b] = R[i]; const l = Math.min(1, Math.max(0, (y - a) / (b - a)) / .62); return l * l * (3 - 2 * l); };
