@@ -452,11 +452,11 @@ $('#list').innerHTML = SP.map(s => `<li><a href="#contact" data-k="${s.k}"><span
    dap: sunlight moving through trees,
    shade (darkening behind the text, at x = sx), motes (dust in the light), night (city lights flicker), fog: placeholder colour. */
 const S = [
-  {id:'hero',     h:29.2, img:'ent-sun', mask:1,     p:'ent-sun-p',     z:[1.0,1.1],  c:[[.5,.5],[.5,.46]],   m:[[.44,.5],[.44,.47]], desat:0, haze:0, bank:[0,0], shade:0,   sx:.5,  motes:0, night:0,  fog:[.93,.8,.68], ink:0, v:0, label:'Steep'},
-  {id:'ridge',    h:29,   img:'hill-sunset', mask:1, p:'hill-sunset-p', z:[1.0,1.06], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:0, bank:[0,0], shade:0,   sx:.15, motes:0, night:0,  fog:[.94,.8,.68], ink:0, v:0, label:'From above'},
-  {id:'location', h:22,   img:'map',                            z:[1.2,1.7], c:[[.5,.43],[.5,.36]],  m:[[.52,.45],[.43,.4]], desat:0, haze:0, bank:[0,0], shade:.42, sx:.12, motes:0, night:0,  fog:[.16,.22,.29], ink:0, v:0, label:'Location'},
-  {id:'spaces',   h:21.5, img:'hill-night', mask:1,  p:'hill-night-p',  z:[1.0,1.08], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:0, bank:[0,0], shade:.74, sx:.78, motes:0, night:.6, fog:[.1,.11,.18],  ink:0, v:0, label:'Levels'},
-  {id:'contact',  h:22,   img:'ent-night', mask:1,   p:'ent-night-p',   z:[1.0,1.08], c:[[.5,.5],[.5,.48]],   m:[[.44,.5],[.44,.5]],  desat:0, haze:0, bank:[0,0], shade:.62, sx:.5,  motes:0, night:.4, fog:[.1,.11,.18],  ink:0, v:0, label:'Contact'}];
+  {id:'hero',     h:29.2, img:'ent-sun', mask:1,     p:'ent-sun-p',     z:[1.0,1.1],  c:[[.5,.5],[.5,.46]],   m:[[.44,.5],[.44,.47]], desat:0, haze:0, bank:[.34,1.05], shade:0,   sx:.5,  motes:0, night:0,  fog:[.93,.8,.68], ink:0, v:.12, label:'Steep'},
+  {id:'ridge',    h:29,   img:'hill-sunset', mask:1, p:'hill-sunset-p', z:[1.0,1.06], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.04, bank:[0,0], shade:0,   sx:.15, motes:0, night:0,  fog:[.94,.8,.68], ink:0, v:.12, label:'From above'},
+  {id:'location', h:22,   img:'map',                            z:[1.2,1.7], c:[[.5,.43],[.5,.36]],  m:[[.52,.45],[.43,.4]], desat:0, haze:.02, bank:[0,0], shade:.42, sx:.12, motes:0, night:0,  fog:[.16,.22,.29], ink:0, v:.12, label:'Location'},
+  {id:'spaces',   h:21.5, img:'hill-night', mask:1,  p:'hill-night-p',  z:[1.0,1.08], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.02, bank:[0,0], shade:.74, sx:.78, motes:0, night:.6, fog:[.1,.11,.18],  ink:0, v:.12, label:'Levels'},
+  {id:'contact',  h:22,   img:'ent-night', mask:1,   p:'ent-night-p',   z:[1.0,1.08], c:[[.5,.5],[.5,.48]],   m:[[.44,.5],[.44,.5]],  desat:0, haze:.05, bank:[.12,.4], shade:.62, sx:.5,  motes:0, night:.4, fog:[.1,.11,.18],  ink:0, v:.22, label:'Contact'}];
 const NS = S.length;
 
 /* ---------- one day, from the top of the page to the bottom ----------
@@ -655,12 +655,12 @@ void main(){vec2 uv=vec2(gl_FragCoord.x/uRes.x,1.-gl_FragCoord.y/uRes.y);float a
  float d1=c1.r;
  float d2=c1.g;
  float d=mix(d1,d2,.35);
- float bias=.22*(1.-smoothstep(0.,.55,uv.y))*skm+.12*pow(abs(uv.x-.5)*2.,2.);
+ float bias=.22*(1.-smoothstep(0.,.55,uv.y))+.12*pow(abs(uv.x-.5)*2.,2.);
  float lo=.68-uDen*.44-.2*skm;
  float cov=smoothstep(lo,lo+.24,d+bias);
  /* once a chapter's words have passed, the picture is meant to be seen: thin the cloud over it */
  float clr=(1.-isSky)*(1.-clamp(uFog*1.6,0.,1.))*(1.-mix(uHide.x,uHide.y,m));
- float al=cov*(.46+.46*uDen)*(1.-.6*clr*(1.-skm))*mix(.1,1.45,skm);
+ float al=cov*(.46+.46*uDen)*(1.-.6*clr*(1.-skm))*mix(1.,1.25,skm);
  al=max(al,(1.-pres)*(1.-isSky));
  /* around a hole the cloud is thick */
  al=max(al,fr*(1.-pres)*(.55+.35*smoothstep(.3,.7,d)));
@@ -668,7 +668,7 @@ void main(){vec2 uv=vec2(gl_FragCoord.x/uRes.x,1.-gl_FragCoord.y/uRes.y);float a
  cc=mix(cc,uSunC,clamp(sg*cov*(1.-cov)*3.,0.,.7));
  /* low wisps that pass closer and faster */
  float w=c2.b;
- float wa=smoothstep(.52,.8,w)*(.18+.3*uDen)*(1.-.55*clr*(1.-skm))*mix(.18,1.,skm);
+ float wa=smoothstep(.52,.8,w)*(.18+.3*uDen)*(1.-.55*clr*(1.-skm));
  /* the sea of cloud under the first picture, and the thick cloud between pictures */
  float bank=max(mix(qA.x,qB.x,m),uSea);float sea=0.;
  if(bank>0.){float e=1.-bank;float yy=uv.y+(d-.5)*.26+.03*sin(uv.x*6.+uT*.3);sea=smoothstep(e-.06,e+.12,yy);}
@@ -866,7 +866,7 @@ function frame(now) {
   /* the hour of the day at this point of the page */
   const hr = hourAt(y), P = pal(hr);
   /* the cloud breathes between light and heavy as you scroll, on top of the hour's own amount */
-  const den = .42 + .1 * Math.sin(y / vh * 1.15);
+  const den = Math.min(.95, Math.max(.12, P.den + .12 + .1 * Math.sin(y / vh * 1.15)));
   const fog = Math.max(st.fog, intro);
   const sa = S[st.A], sb = S[st.B];
   const bt = i => { const [a, b] = R[i]; const l = Math.min(1, Math.max(0, (y - a) / (b - a)) / .62); return l * l * (3 - 2 * l); };
