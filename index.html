@@ -310,7 +310,7 @@ header:not(.ink)::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1
 /* levels */
 .list a{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;min-height:112px;gap:20px}
 .list .mono{opacity:.9;line-height:1.5}
-/* partners: a glass panel over the night picture; logos in cream, their own colours on a light tile where the pointer rests */
+/* partners: a glass panel over the night picture, logos in cream */
 #partners{padding:clamp(64px,12vh,130px) var(--pad)}
 .pg{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);border:1px solid rgba(237,231,209,.22);border-radius:22px;background:rgba(237,231,209,.07);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .pg>div{padding:30px clamp(22px,3vw,40px) 34px}.pg>div+div{border-left:1px solid rgba(237,231,209,.18)}
@@ -318,11 +318,8 @@ header:not(.ink)::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1
 .logos{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .logos.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}
 .logos li{position:relative;isolation:isolate;height:112px;display:grid;place-items:center}
-.logos li::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:12px;background:var(--cream);opacity:0;transition:opacity .35s}
-.logos img{position:absolute;max-width:76%;max-height:62%;width:auto;height:auto;transition:opacity .35s}
+.logos img{position:absolute;max-width:76%;max-height:62%;width:auto;height:auto}
 .logos img.em{max-width:58%}
-.logos .col{opacity:0}
-@media(hover:hover){.logos li:hover::after{opacity:1}.logos li:hover .col{opacity:1}.logos li:hover .cr{opacity:0}}
 @media(max-width:900px){.pg{grid-template-columns:minmax(0,1fr)}.pg>div+div{border-left:0;border-top:1px solid rgba(237,231,209,.18)}#ridge .bi{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}.logos li{height:96px}.hs span{display:none}#dots .dot i{left:var(--dx,0)!important;right:auto!important;width:min(320px,84vw)}
   #hero .sub{right:var(--pad);max-width:none;bottom:13vh}
@@ -395,8 +392,8 @@ setTimeout(function(){document.documentElement.classList.remove('js');document.g
 
 <section id="partners" aria-label="Partners">
   <div class="pg">
-    <div><h3>Project <b>partners</b></h3><ul class="logos"><li><img class="cr" src="img/partners/adc-cream.webp" alt="ADC Architecture and Design Consultants" width="465" height="520" decoding="async"><img class="col" src="img/partners/adc.webp" alt="" width="465" height="520" decoding="async"></li><li><img class="cr" src="img/partners/asset-pillar-cream.webp" alt="Asset Pillar, development and property management" width="900" height="470" decoding="async"><img class="col" src="img/partners/asset-pillar.webp" alt="" width="900" height="470" decoding="async"></li><li><img class="cr" src="img/partners/healthy-care-cream.webp" alt="Healthy Care Medical Group" width="669" height="520" decoding="async"><img class="col" src="img/partners/healthy-care.webp" alt="" width="669" height="520" decoding="async"></li><li><img class="cr" src="img/partners/espaces-cream.webp" alt="E.Spaces" width="900" height="268" decoding="async"><img class="col" src="img/partners/espaces.webp" alt="" width="900" height="268" decoding="async"></li></ul></div>
-    <div><h3>F&amp;B <b>partners</b></h3><ul class="logos two-up"><li><img class="cr" src="img/partners/nagoya-cream.webp" alt="Nagoya Sushi Bar" width="569" height="520" decoding="async"><img class="col" src="img/partners/nagoya.webp" alt="" width="569" height="520" decoding="async"></li><li><img class="cr em" src="img/partners/ember-cream.webp" alt="Ember" width="900" height="172" decoding="async"><img class="col em" src="img/partners/ember.webp" alt="" width="900" height="172" decoding="async"></li></ul></div>
+    <div><h3>Project <b>partners</b></h3><ul class="logos"><li><img class="cr" src="img/partners/adc-cream.webp" alt="ADC Architecture and Design Consultants" width="465" height="520" decoding="async"></li><li><img class="cr" src="img/partners/asset-pillar-cream.webp" alt="Asset Pillar, development and property management" width="900" height="470" decoding="async"></li><li><img class="cr" src="img/partners/healthy-care-cream.webp" alt="Healthy Care Medical Group" width="669" height="520" decoding="async"></li><li><img class="cr" src="img/partners/espaces-cream.webp" alt="E.Spaces" width="900" height="268" decoding="async"></li></ul></div>
+    <div><h3>F&amp;B <b>partners</b></h3><ul class="logos two-up"><li><img class="cr" src="img/partners/nagoya-cream.webp" alt="Nagoya Sushi Bar" width="569" height="520" decoding="async"></li><li><img class="cr em" src="img/partners/ember-cream.webp" alt="Ember" width="900" height="172" decoding="async"></li></ul></div>
   </div>
 </section>
 
@@ -457,7 +454,7 @@ $('#list').innerHTML = SP.map(s => `<li><a href="#contact" data-k="${s.k}"><span
    dap: sunlight moving through trees,
    shade (darkening behind the text, at x = sx), motes (dust in the light), night (city lights flicker), fog: placeholder colour. */
 const S = [
-  {id:'hero',     h:7,    img:'hero-sun', sky:1, z:[.92,.8], c:[[.52,.5],[.52,.4]], m:[[.5,.5],[.5,.42]], desat:.2, haze:0, bank:[.24,.78], shade:0, sx:.5, motes:0, night:0, fog:[.93,.9,.83], ink:1, v:0, label:'Steep'},
+  {id:'hero',     h:7,    img:'hero-sun', sky:1, z:[.92,.8], c:[[.46,.5],[.46,.4]], m:[[.48,.5],[.48,.42]], desat:.2, haze:0, bank:[.24,.78], shade:0, sx:.5, motes:0, night:0, fog:[.93,.9,.83], ink:1, v:0, label:'Steep'},
   {id:'ridge',    h:7.6,   img:'hill-sunset', mask:1, p:'hill-sunset-p', z:[1.0,1.06], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.04, bank:[0,0], shade:0,   sx:.15, motes:0, night:0,  fog:[.94,.8,.68], ink:0, v:.18, label:'From above'},
   {id:'location', h:20.8,   img:'map',                            z:[1.2,1.7], c:[[.5,.43],[.5,.36]],  m:[[.52,.45],[.43,.4]], desat:0, haze:.02, bank:[0,0], shade:.42, sx:.12, motes:0, night:0,  fog:[.16,.22,.29], ink:0, v:.18, label:'Location'},
   {id:'spaces',   h:21.5, img:'hill-night', mask:1,  p:'hill-night-p',  z:[1.0,1.08], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.02, bank:[0,0], shade:.74, sx:.78, motes:0, night:.6, fog:[.1,.11,.18],  ink:0, v:.18, label:'Levels'},
