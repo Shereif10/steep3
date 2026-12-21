@@ -230,8 +230,8 @@ html:not(.sm) .ch{padding-top:22vh}
 #hero .tag{margin-bottom:10px;font-weight:600}
 /* a soft bank of cloud behind the hero's words, so they never sit straight on trees and shopfronts */
 #hero .sub{isolation:isolate}
-#hero .sub::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-90px -90px -120px calc(-1.4*var(--pad));
-  background:radial-gradient(closest-side,rgba(243,246,250,.94) 0,rgba(242,245,249,.86) 42%,rgba(240,244,248,.5) 70%,rgba(240,244,248,0) 100%)}
+#hero .sub::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-46px -70px -90px calc(-1.4*var(--pad));
+  background:radial-gradient(closest-side,rgba(243,246,250,.86) 0,rgba(242,245,249,.76) 45%,rgba(240,244,248,.4) 72%,rgba(240,244,248,0) 100%)}
 .ft .tag{font-size:clamp(14px,1.1vw,18px);opacity:.9}
 @media(max-width:700px){.tag span{display:block}}
 #hero .hl{font:300 clamp(40px,5.4vw,92px)/.98 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.005em;margin:16px 0 18px;text-shadow:0 0 40px rgba(255,250,240,.6)}
@@ -513,7 +513,7 @@ $('#list').innerHTML = SP.map(s => `<li><a href="#contact" data-k="${s.k}"><span
    dap: sunlight moving through trees,
    shade (darkening behind the text, at x = sx), motes (dust in the light), night (city lights flicker), fog: placeholder colour. */
 const S = [
-  {id:'hero',     h:7,    img:'hero-sun', sky:1, z:[.84,.74], c:[[.46,.43],[.46,.35]], m:[[.48,.41],[.48,.35]], desat:.05, haze:0, bank:[.19,.7], shade:0, sx:.5, motes:0, night:0, fog:[.93,.9,.83], ink:1, v:0, label:'Steep'},
+  {id:'hero',     h:7,    img:'hero-sun', sky:1, z:[.84,.74], c:[[.46,.43],[.46,.35]], m:[[.48,.41],[.48,.35]], desat:.05, haze:0, bank:[.08,.7], shade:0, sx:.5, motes:0, night:0, fog:[.93,.9,.83], ink:1, v:0, label:'Steep'},
   {id:'location', h:20.8,   img:'map',                            z:[1.2,1.7], c:[[.5,.43],[.5,.36]],  m:[[.52,.45],[.43,.4]], desat:0, haze:.02, bank:[0,0], shade:.42, sx:.12, motes:0, night:0,  fog:[.16,.22,.29], ink:0, v:.18, label:'Location'},
   {id:'ridge',    h:31.6,   img:'hill-sunset', mask:1, p:'hill-sunset-p', z:[1.0,1.06], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.04, bank:[0,0], shade:0,   sx:.15, motes:0, night:0,  fog:[.94,.8,.68], ink:0, v:.18, label:'From above'},
   {id:'spaces',   h:21.5, img:'hill-night', mask:1,  p:'hill-night-p',  z:[1.1,1.13], c:[[.6,.5],[.6,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.02, bank:[0,0], shade:.74, sx:.95, motes:0, night:.6, fog:[.1,.11,.18],  ink:0, v:.18, label:'Levels'},
@@ -669,7 +669,7 @@ vec4 layer(sampler2D t,sampler2D t2,vec4 c,vec4 p,vec4 r,vec2 uv,float asp,out f
    vec2 q=(iuv-.5)*vec2(1.,.82);float e=length(q)*2.;
    float nz=fbm(iuv*vec2(3.2,2.4)+vec2(uT*.05,-uT*.03));
    a=ins*(1.-smoothstep(.5,.92,e+(nz-.5)*.62));}
-  else a=col.a*ins*smoothstep(0.,.14,iuv.x)*(1.-smoothstep(.86,1.,iuv.x))*(1.-smoothstep(.8,1.,iuv.y));
+  else a=col.a*ins*smoothstep(0.,.14,iuv.x)*(1.-smoothstep(.86,1.,iuv.x))*(1.-smoothstep(.87,1.,iuv.y));
   vec3 base=col.rgb;
   /* the building stands out from the sky: a soft shadow behind it, away from the sun, and a little more contrast */
   vec2 so=vec2(-.017,-.03);float ss=0.;for(int k=0;k<12;k++){float g=float(k)*2.39996,rr=.006+.0042*float(k);ss+=texture2D(t,iuv+so+vec2(cos(g),sin(g)*1.777)*rr,3.2).a;}
@@ -743,7 +743,7 @@ void main(){vec2 uv=vec2(gl_FragCoord.x/uRes.x,1.-gl_FragCoord.y/uRes.y);float a
  float hide=mix(uHide.x,uHide.y,m);
  /* until its words have passed, a chapter's picture stays fully under the cloud */
  /* cloud stays in the sky and at the foot of the building, off its face */
- float face=isSky*pres;float on=face*(1.-smoothstep(.72,.9,uv.y));al*=1.-.94*on;haze*=1.-on;mist*=1.-on;wa*=1.-.94*face;
+ float face=isSky*pres;float on=face*(1.-smoothstep(.84,1.,uv.y));al*=1.-.94*on;haze*=1.-on;mist*=1.-on;wa*=1.-.94*face;
  float amt=clamp(max(max(max(sea,fog),hide),max(max(haze,al),mist)),0.,1.);
  col=mix(col,cc,amt);
  col=mix(col,mix(cc,uLit,.5),wa*(1.-amt*.5));
