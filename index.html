@@ -127,7 +127,7 @@ section{position:relative}
 #ridge h2{font-size:clamp(40px,5.2vw,86px);letter-spacing:-.01em}
 
 /* 2. spaces */
-#spaces{height:170vh;overflow-x:clip}
+#spaces{height:185vh;overflow-x:clip}
 #spaces .in{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:6vw;align-items:center;padding:100px var(--pad) 60px}
 #spaces h2{font-size:clamp(36px,4.2vw,70px);letter-spacing:-.01em}
 .list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(237,231,209,.35)}
@@ -161,7 +161,7 @@ section{position:relative}
 .ct h2 .sub2{opacity:.6}
 .ct .big{display:inline-block;font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(70px,10vw,150px);letter-spacing:.01em;line-height:1;margin:24px 0 10px;text-decoration:none;transition:color .3s}
 .ct .big:hover{color:#f1c79c}
-form{display:grid;gap:16px;padding:clamp(22px,3vw,36px);border-radius:26px;background:rgba(22,24,30,.56);border:1px solid rgba(237,231,209,.2)}
+form{display:grid;gap:16px;padding:clamp(22px,3vw,36px);border-radius:26px;background:rgba(18,19,25,.86);border:1px solid rgba(237,231,209,.2)}
 label{display:grid;gap:6px;font:400 12px/1.3 var(--accent);letter-spacing:.12em;text-transform:uppercase}
 input,select{min-height:50px;padding:0 18px;border:1px solid rgba(237,231,209,.4);border-radius:30px;background:rgba(237,231,209,.06);color:var(--cream);font:400 16px Archivo,sans-serif;width:100%;appearance:none;-webkit-appearance:none;transition:border-color .3s,background .3s}
 input:focus,select:focus{border-color:var(--cream);background:rgba(237,231,209,.12);outline:none}
@@ -257,7 +257,7 @@ html:not(.sm) .ch{padding-top:22vh}
 }
 
 /* the map: evening, so the words are cream; the places on it use the same points of light as the ridge */
-.ch#location{height:340vh!important;color:var(--cream)}
+.ch#location{height:215vh!important;color:var(--cream)}
 #location .facts{border-color:rgba(237,231,209,.32)}
 #location .blk::before{background-image:url(data:image/webp;base64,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)}
 #pins{position:fixed;inset:0;z-index:2;pointer-events:none}
@@ -315,24 +315,47 @@ header:not(.ink)::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1
 .dot .x{position:absolute;right:10px;top:10px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(250,246,236,.94);color:var(--ink);cursor:pointer}
 .dot .x svg{width:14px;height:14px}
 .dot .x:hover{background:var(--rust);color:var(--cream)}
+/* ===== layers: words, pictures and the header never sit on each other ===== */
+/* with smooth scrolling the words fade out just below the header */
+.sm #smooth-wrapper{-webkit-mask-image:linear-gradient(transparent 58px,#000 112px);mask-image:linear-gradient(transparent 58px,#000 112px)}
+html:not(.sm) header::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(22,20,24,.94);opacity:0;transition:opacity .25s}
+html:not(.sm) header.ink::after{background:rgba(226,234,243,.96)}
+html:not(.sm) header.over::after{opacity:1}
+/* phones and tablets: the words hold their place while the chapter passes, then fade, instead of travelling up over the building */
+@media(prefers-reduced-motion:no-preference){
+  html:not(.sm) #ridge .blk,html:not(.sm) #spaces .in{position:sticky!important;top:0!important}
+  html:not(.sm) #location .blk{position:sticky!important;top:22vh!important}}
+.facts .by{height:clamp(54px,4.2vw,68px);width:auto}
+.facts{align-items:flex-start}
 /* levels */
+@media(min-aspect-ratio:9/10){
+  #spaces .in{grid-template-columns:minmax(0,1fr);justify-items:end;align-content:center;gap:34px;padding-right:var(--pad)}
+  #spaces .blk,#spaces .list{width:min(33vw,600px)}
+  #spaces .list a{grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;min-height:clamp(74px,13vh,108px);padding:12px 6px}#spaces .list .mono{grid-column:1}#spaces .list a>span:nth-child(2){grid-column:1}#spaces .list .arr{grid-column:2;grid-row:1/3}}
 .list a{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;min-height:112px;gap:20px}
 .list .mono{opacity:.9;line-height:1.5}
 /* partners: a glass panel over the night picture, logos in cream */
 #partners{padding:clamp(64px,12vh,130px) var(--pad)}
-.pg{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);border:1px solid rgba(237,231,209,.22);border-radius:22px;background:linear-gradient(160deg,rgba(60,52,48,.62),rgba(22,20,26,.58));box-shadow:inset 0 1px 0 rgba(237,231,209,.14)}
+.pg{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);border:1px solid rgba(237,231,209,.22);border-radius:22px;background:linear-gradient(160deg,rgba(46,40,38,.93),rgba(20,19,25,.93));box-shadow:inset 0 1px 0 rgba(237,231,209,.14)}
 .pg>div{padding:30px clamp(22px,3vw,40px) 34px}.pg>div+div{border-left:1px solid rgba(237,231,209,.18)}
 #partners h3{font-size:clamp(20px,1.7vw,28px)}
 .logos{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .logos.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}
 .logos li{position:relative;isolation:isolate;height:112px;display:grid;place-items:center}
 .logos img{position:absolute;max-width:76%;max-height:62%;width:auto;height:auto}
-.logos img.em{max-width:58%}
+.logos img.em{max-width:min(58%,150px)}
 @media(max-width:900px){.pg{grid-template-columns:minmax(0,1fr)}.pg>div+div{border-left:0;border-top:1px solid rgba(237,231,209,.18)}#ridge .bi{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}.logos li{height:96px}.hs span{display:none}#dots .dot i{left:var(--dx,0)!important;right:auto!important;width:min(320px,84vw)}
   #hero .sub{right:var(--pad);max-width:none;bottom:13vh}
-  #spaces .in{align-content:end;padding-bottom:24px;gap:16px}.list a{grid-template-columns:minmax(0,1fr) auto;min-height:74px;padding-block:8px;gap:4px 14px}.list .mono{grid-column:1}.list a>span:nth-child(2){grid-column:1}.list .arr{grid-column:2;grid-row:1/3}
+  #spaces .in{align-content:end;min-height:100svh;padding-bottom:24px;gap:16px}.list a{grid-template-columns:minmax(0,1fr) auto;min-height:74px;padding-block:8px;gap:4px 14px}.list .mono{grid-column:1}.list a>span:nth-child(2){grid-column:1}.list .arr{grid-column:2;grid-row:1/3}
   #ridge .facts li{flex:1 1 40%;padding:12px 14px 0 0}}
+/* a phone on its side: names of the points stay hidden, the levels keep to the right of the building */
+@media(max-height:500px) and (orientation:landscape){.hs span{display:none}
+  #spaces .in{gap:8px!important;padding-top:58px!important;padding-bottom:12px!important}#spaces .blk,#spaces .list{width:36vw!important}#spaces h2{font-size:24px!important}
+  #spaces .list a{min-height:0!important;padding:7px 4px!important;gap:1px 12px!important}#spaces .list p{display:none}#spaces .list .mono{font-size:10px}.list .arr{width:34px;height:34px}}
+/* the narrowest phones: headings stay on two lines, so they end under the building */
+@media(max-width:374px){.ch h2,#ridge h2,#spaces h2,#contact h2{font-size:26px!important}html:not(.sm) #location .blk{top:19vh!important}html:not(.sm) #location{padding-top:19vh}#location .lede{margin-top:16px;font-size:16px}#location .facts{margin-top:18px}#location .facts li{flex-basis:40%}#location .go{margin-top:18px}}
+@media(max-height:700px) and (orientation:portrait){.list a{min-height:58px;padding-block:5px}.list h3{font-size:21px!important}.list p{font-size:13px;margin:0}#ridge .facts li{padding-top:8px}.facts .by{height:44px}}
 @media(max-height:500px) and (orientation:landscape){#ridge .bi{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}#ridge .facts li{flex-basis:30%;padding-top:8px}.list a{min-height:64px}}
 
 @media (prefers-reduced-motion:reduce){.dot b::after,#hero .cue svg{animation:none}}
@@ -373,7 +396,7 @@ setTimeout(function(){document.documentElement.classList.remove('js');document.g
 <section id="ridge" class="ch" data-s="1" aria-labelledby="t1">
   <div class="blk"><div class="bi">
     <h2 id="t1">The highest point <b>in El Sheikh Zayed</b></h2>
-    <ul class="facts"><li><span class="mono">Location</span><b>Al Mostakbal Road</b></li><li><span class="mono">Designed by</span><b>ADC</b></li><li><span class="mono">Developer</span><b>CIVILIA Developments</b></li></ul>
+    <ul class="facts"><li><span class="mono">Location</span><b>Al Mostakbal Road</b></li><li><span class="mono">Designed by</span><img class="by" src="img/partners/adc-cream.webp" alt="ADC Architecture and Design Consultants" width="465" height="520"></li><li><span class="mono">Developer</span><b>CIVILIA Developments</b></li></ul>
   </div></div>
 </section>
 
@@ -459,11 +482,11 @@ $('#list').innerHTML = SP.map(s => `<li><a href="#contact" data-k="${s.k}"><span
    dap: sunlight moving through trees,
    shade (darkening behind the text, at x = sx), motes (dust in the light), night (city lights flicker), fog: placeholder colour. */
 const S = [
-  {id:'hero',     h:7,    img:'hero-sun', sky:1, z:[.84,.74], c:[[.46,.43],[.46,.35]], m:[[.48,.42],[.48,.36]], desat:.2, haze:0, bank:[.24,.78], shade:0, sx:.5, motes:0, night:0, fog:[.93,.9,.83], ink:1, v:0, label:'Steep'},
+  {id:'hero',     h:7,    img:'hero-sun', sky:1, z:[.84,.74], c:[[.46,.43],[.46,.35]], m:[[.48,.41],[.48,.35]], desat:.2, haze:0, bank:[.24,.78], shade:0, sx:.5, motes:0, night:0, fog:[.93,.9,.83], ink:1, v:0, label:'Steep'},
   {id:'ridge',    h:7.6,   img:'hill-sunset', mask:1, p:'hill-sunset-p', z:[1.0,1.06], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.04, bank:[0,0], shade:0,   sx:.15, motes:0, night:0,  fog:[.94,.8,.68], ink:0, v:.18, label:'From above'},
   {id:'location', h:20.8,   img:'map',                            z:[1.2,1.7], c:[[.5,.43],[.5,.36]],  m:[[.52,.45],[.43,.4]], desat:0, haze:.02, bank:[0,0], shade:.42, sx:.12, motes:0, night:0,  fog:[.16,.22,.29], ink:0, v:.18, label:'Location'},
-  {id:'spaces',   h:21.5, img:'hill-night', mask:1,  p:'hill-night-p',  z:[1.0,1.08], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.02, bank:[0,0], shade:.74, sx:.78, motes:0, night:.6, fog:[.1,.11,.18],  ink:0, v:.18, label:'Levels'},
-  {id:'contact',  h:22,   img:'ent-night', mask:1,   p:'ent-night-p',   z:[1.0,1.08], c:[[.5,.5],[.5,.48]],   m:[[.44,.5],[.44,.5]],  desat:0, haze:.05, bank:[.12,.4], shade:.62, sx:.5,  motes:0, night:.4, fog:[.1,.11,.18],  ink:0, v:.22, label:'Contact'}];
+  {id:'spaces',   h:21.5, img:'hill-night', mask:1,  p:'hill-night-p',  z:[1.1,1.13], c:[[.6,.5],[.6,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.02, bank:[0,0], shade:.74, sx:.95, motes:0, night:.6, fog:[.1,.11,.18],  ink:0, v:.18, label:'Levels'},
+  {id:'contact',  h:22,   img:'ent-night', mask:1,   p:'ent-night-p',   z:[1.0,1.08], c:[[.5,.5],[.5,.48]],   m:[[.44,.5],[.44,.5]],  desat:0, haze:.05, bank:[.12,.4], shade:.8,  sx:.4,  motes:0, night:.4, fog:[.1,.11,.18],  ink:0, v:.22, label:'Contact'}];
 const NS = S.length;
 
 /* ---------- one day, from the top of the page to the bottom ----------
@@ -524,10 +547,10 @@ function measure() {
 }
 /* the ridge: the whole picture stays; a click on a point brings the camera to it */
 const look = {k:-1, f:1, y:0, from:null, now:null};
-const ptOf = P => TALL[1] ? {x:((P.tx || P.x) - .035) / .565, y:.1899 + (P.ty || P.y) * .4629} : P;
+const ptOf = P => TALL[1] ? {x:(P.tx || P.x) / .7, y:.24 + (P.ty || P.y) * .3738} : P;
 function ridgeCam(y) {
   const [a0, b0] = R[1], t = Math.min(1, Math.max(0, (y - a0) / (b0 - a0))), nar = narrow(), ia = AR[1], asp = vw / vh, tall = TALL[1];
-  const base = {z:1 + .05 * t, x:tall ? .5 : nar ? .36 : .5, y:tall ? .42 : .5};
+  const base = {z:1 + (tall ? .03 : .05) * t, x:tall ? .5 : nar ? .36 : .5, y:tall ? tallY() : .5};
   const foc = k => { const z = nar ? 1.5 : 1.7, P = ptOf(PTS[k]), sx = (asp > ia ? 1 : asp / ia) / z, sy = (asp > ia ? ia / asp : 1) / z;
     return {z, x:P.x + (nar ? 0 : .16 * sx), y:P.y + (nar ? .22 * sy : 0)}; };
   const to = look.k >= 0 ? foc(look.k) : base, a = look.from || to, f = look.from ? look.f : 1;
@@ -536,8 +559,8 @@ function ridgeCam(y) {
 /* the map: the whole city first, then the camera comes down to the mall */
 const HOME = {x:0.4273, y:0.3456};
 function mapCam(y) {
-  const p = (y - LG) / vh, f = ease(Math.min(1, Math.max(0, (p - .1) / .8))), nar = narrow();
-  const a = nar ? {z:1, x:HOME.x, y:.45} : {z:1.2, x:.3, y:.46}, b = nar ? {z:1.3, x:HOME.x, y:HOME.y + .05} : {z:1.7, x:HOME.x - .09, y:HOME.y + .04};
+  const p = (y - LG) / vh, f = ease(Math.min(1, Math.max(0, (p - .42) / .52))), nar = narrow();
+  const a = nar ? {z:1, x:HOME.x, y:.45} : {z:1.2, x:.3, y:.46}, b = nar ? {z:1.3, x:HOME.x, y:HOME.y + .05} : {z:1.7, x:HOME.x - (Math.min(.65, 1 - 470 / vw) - .5) * Math.min(1, vw / vh / (16 / 9)) / 1.7, y:HOME.y + .04};
   return {z:lerp(a.z, b.z, f), x:lerp(a.x, b.x, f), y:lerp(a.y, b.y, f), t:f, p, f}; }
 function hourAt(y) {
   if (y <= HA[0][0]) return HA[0][1];
@@ -550,12 +573,14 @@ const narrow = () => vw / vh < .9;
 const upright = () => innerWidth / innerHeight < .9, TALL = S.map(() => false);
 /* a wide picture on a tall screen: instead of filling the height and showing a thin slice, show at least this much of its width */
 const fit = (ia, part) => Math.min(1, vw / vh / ia / part);
+/* the building ends a little above the middle of the screen whatever its shape, and the words get the rest */
+const tallY = () => .585 - .06 * Math.min(1, vw / vh / (1300 / 2817));
 function cam(i, y) {
   if (S[i].id === 'ridge') return ridgeCam(y);
   if (S[i].id === 'location') return mapCam(y);
   const s = S[i], [a, b] = R[i], t = ease(Math.min(1, Math.max(0, (y - a) / (b - a))));
-  if (TALL[i]) return {z:1 + .05 * t, x:.5, y:.42, t};
-  const nar = narrow(), h0 = fit(AR[i], .76), Z = nar && s.sky ? [h0, h0 * .9] : s.z, z = lerp(Z[0], Z[1], t);
+  if (TALL[i]) return {z:1 + .03 * t, x:.5, y:tallY(), t};
+  const nar = narrow(), h0 = fit(AR[i], .93), Z = nar && s.sky ? [h0, h0 * .9] : s.z, z = lerp(Z[0], Z[1], t);
   if (s.f) { /* a framed picture: put its centre where f says on screen */
     const F = nar && s.mf ? s.mf : s.f, ia = AR[i], asp = vw / vh;
     const spx = (asp > ia ? 1 : asp / ia) / z, spy = (asp > ia ? ia / asp : 1) / z;
@@ -843,7 +868,7 @@ function pins(c, show, t) {
     const inside = x > 16 && x < vw - 16 && y > 76 && y < vh - 16;
     el.classList.toggle('on', !!P.home && c.f > .92); el.classList.toggle('flip', x > Math.min(vw * .72, vw - 170));
     /* the names come in once the words have moved on */
-    const late = Math.min(1, Math.max(0, (c.f - .25) / .4)); el.style.opacity = inside ? show * (P.home ? (narrow() || vh < 500 ? late : 1) : .85 * late) : 0;
+    const late = Math.min(1, Math.max(0, (c.f - .25) / .4)); el.style.opacity = inside ? show * (P.home ? (vw < 1300 || vh < 500 ? late : 1) : .85 * late) : 0;
     el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`; }); }
 
 /* ---------- the loop ---------- */
@@ -852,9 +877,13 @@ const root = document.documentElement;
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mt = [(e.clientX / vw - .5), (e.clientY / vh - .5)]; }, {passive:true});
 const header = $('#top'), bar = $('#bar');
 const css = c => `rgb(${c.map(v => Math.round(v * 255)).join(',')})`;
+/* phones scroll natively: the header closes to a solid bar only while words are passing behind it */
+const under = $$('main h2, main h3, .lede, .facts, .go, .list li, .logos, .ct .big, .ct p, form, #hero .sub'); let barTick = 0;
+function headerBar() { if (smoother || ++barTick % 5) return; const hb = header.offsetHeight;
+  header.classList.toggle('over', under.some(e => { const b = e.getBoundingClientRect(); return b.height && b.top < hb && b.bottom > 6 && +getComputedStyle(e.closest('.in') || e.closest('.blk, .pg, .blk-in, .sub') || e).opacity > .05; })); }
 let ema = 16, lastNow = 0, coolQ = 0, sy = -1;
 /* how dark a picture goes behind its words */
-const dim = i => S[i].id === 'location' ? (narrow() ? .6 : S[i].shade) : TALL[i] && S[i].id !== 'contact' ? 0 : S[i].shade;
+const dim = i => S[i].id === 'location' ? lerp(narrow() ? .86 : .8, .3, mapCam(sy).f) : TALL[i] && S[i].id !== 'contact' ? 0 : S[i].shade;
 function frame(now) {
   const t = RM ? 4 : (now - t0) / 1000;
   /* keep it smooth on slower machines: draw the background at a lower resolution while frames run long */
@@ -916,7 +945,7 @@ function frame(now) {
   }
   /* points of light follow the ridge picture */
   const c1 = st.A === 1 ? ca : st.B === 1 ? cb : null, vis = st.A === 1 ? 1 - (st.B !== 1 ? st.mix : 0) : st.B === 1 ? st.mix : 0;
-  const dv = c1 ? Math.max(0, (vis - .5) * 2) * (1 - intro) : 0, open = look.k;
+  const dv = c1 ? Math.max(0, (vis - .75) * 4) * (1 - intro) : 0, open = look.k;
   if (open >= 0 && (Math.abs(py - look.y) > vh * .22 || dv < .3)) lookAt(-1);
   dotEls.forEach((el, k) => { if (dv <= .01) { if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden'; return; }
     const P = ptOf(PTS[k]), [x, yy] = toScreen(c1, AR[1], mouse, t, P.x, P.y), inside = x > 10 && x < vw - 10 && yy > 70 && yy < vh - 10, on = open === k;
@@ -931,6 +960,7 @@ function frame(now) {
   if (st.dom !== lastDom) { lastDom = st.dom; const ink = !!S[st.dom].ink;
     header.classList.toggle('ink', ink);
     document.querySelector('meta[name=theme-color]').content = ink ? '#EDE7D1' : '#1d1917'; }
+  headerBar();
   bar.style.transform = `scaleX(${Math.min(1, py / MAXY)})`;
 }
 
@@ -997,7 +1027,7 @@ function textMotion() {
     const tl = gsap.timeline({scrollTrigger:{trigger:sec, start:'top 85%', end:'top 25%', scrub:SC}})
       .fromTo(W2, {yPercent:115, rotate:3}, {yPercent:0, rotate:0, stagger:.03, duration:.5, ease:'power3.out'}, 0);
     if (rest.length) tl.fromTo(rest, {y:34, autoAlpha:0}, {y:0, autoAlpha:1, stagger:.05, duration:.4, ease:'power2.out'}, .2);
-    gsap.fromTo(out, {autoAlpha:1, y:0}, {autoAlpha:0, y:-90, ease:'sine.in', immediateRender:false,
+    gsap.fromTo(out, {autoAlpha:1, y:0}, {autoAlpha:0, y:smoother ? -90 : -36, ease:'sine.in', immediateRender:false,
       scrollTrigger:{trigger:sec, start:() => `top+=${Math.round(innerHeight * .45)} top`, end:() => `top+=${Math.round(innerHeight * .78)} top`, scrub:SC, invalidateOnRefresh:true}}); });
   $$('.list li').forEach((li, i) => gsap.from(li, {x:80, autoAlpha:0, ease:'power3.out', scrollTrigger:{trigger:'#spaces', start:`top+=${vh * (.15 + i * .08)} bottom`, end:`top+=${vh * (.5 + i * .08)} bottom`, scrub:SC}}));
   gsap.from('#partners .pg', {y:60, autoAlpha:0, stagger:.06, ease:'power2.out', scrollTrigger:{trigger:'#partners', start:'top 85%', end:'top 45%', scrub:SC}});
