@@ -312,7 +312,7 @@ header:not(.ink)::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1
 .list .mono{opacity:.9;line-height:1.5}
 /* partners: a glass panel over the night picture, logos in cream */
 #partners{padding:clamp(64px,12vh,130px) var(--pad)}
-.pg{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);border:1px solid rgba(237,231,209,.22);border-radius:22px;background:rgba(237,231,209,.07);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.pg{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);border:1px solid rgba(237,231,209,.22);border-radius:22px;background:linear-gradient(160deg,rgba(60,52,48,.62),rgba(22,20,26,.58));box-shadow:inset 0 1px 0 rgba(237,231,209,.14)}
 .pg>div{padding:30px clamp(22px,3vw,40px) 34px}.pg>div+div{border-left:1px solid rgba(237,231,209,.18)}
 #partners h3{font-size:clamp(20px,1.7vw,28px)}
 .logos{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -954,9 +954,11 @@ if (!RM && ScrollTrigger.isTouch !== 1 && typeof ScrollSmoother !== 'undefined')
   /* what position:sticky did before: each block of text waits on screen while its chapter passes */
   const pin = (el, sec, top) => ScrollTrigger.create({trigger:el, pin:el, pinSpacing:false, start:`top ${top * 100}%`,
     endTrigger:sec, end:() => `bottom ${Math.round(top * vh + el.offsetHeight)}px`, invalidateOnRefresh:true});
-  const hold = (el, top) => ScrollTrigger.create({trigger:el, pin:el, pinSpacing:false, start:`top ${top * 100}%`, end:() => '+=' + Math.round(innerHeight * .55), invalidateOnRefresh:true});
-  if (innerWidth > 700) $$('.ch > .blk').forEach(b => { const w = document.createElement('div'); w.className = 'pw'; b.before(w); w.appendChild(b); hold(w, b.closest('#ridge') ? 0 : .2); });
-  hold($('#spaces .in'), 0);
+  const hold = (el, top, sec) => ScrollTrigger.create({trigger:el, pin:el, pinSpacing:false, start:`top ${top * 100}%`,
+    endTrigger:sec, end:() => `top+=${Math.round(innerHeight * .8)} top`, invalidateOnRefresh:true});
+  if (innerWidth > 700) $$('.ch > .blk').forEach(b => { const w = document.createElement('div'); w.className = 'pw'; b.before(w); w.appendChild(b); hold(w, b.closest('#ridge') ? 0 : .2, b.closest('section')); });
+  /* the pin goes on a wrapper: the block inside is free to fade and rise without fighting the pin */
+  { const s = $('#spaces .in'), w = document.createElement('div'); w.className = 'pw'; s.before(w); w.appendChild(s); hold(w, 0, $('#spaces')); }
 }
 /* a glide to a section gives way as soon as the visitor scrolls */
 let glide = null;
