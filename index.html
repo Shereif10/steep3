@@ -6,6 +6,7 @@
 <title>Steep Mall · The highest point in El Sheikh Zayed</title>
 <meta name="description" content="Steep Mall by CIVILIA Developments: shops, dining, clinics and offices on the highest point in El Sheikh Zayed. Call 17703.">
 <meta name="theme-color" content="#EDE7D1">
+<link rel="preload" href="fonts/gail-rock.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -20,9 +21,8 @@ they thicken, the place changes behind them, and they open again. They never sto
 Small pictures show through holes in the cloud. The scroll still walks through one whole day.
 Motion idea from a reference site; copy, pictures and brand are Steep's own.
 */
-/* Gail Rock is the licensed accent face of the identity (web address and small labels). Put its web font at fonts/gail-rock.woff2 and add that url here;
-   until then labels use it where it is installed and Archivo everywhere else. */
-@font-face{font-family:"Gail Rock";src:local("Gail Rock"),local("Gail Rock Regular"),local("GailRock-Regular"),local("Gail-Rock-Regular");font-display:swap}
+/* Gail Rock, the accent face of the identity: the web address and small labels only, regular weight, capitals, tracking +100 */
+@font-face{font-family:"Gail Rock";src:url(fonts/gail-rock.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{--accent:"Gail Rock",Archivo,system-ui,sans-serif;--cream:#EDE7D1;--paper:#F6F2E6;--rust:#986045;--deep:#89463C;--slate:#3E596D;--ink:#2B2522;--pad:max(4vw,22px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px;overflow-x:clip}
