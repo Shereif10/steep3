@@ -227,7 +227,11 @@ html:not(.sm) .ch{padding-top:22vh}
 .ch .pw,.ch>.blk{z-index:2}
 #hero .sub{max-width:min(900px,70vw)}
 .tag{font:500 clamp(15px,1.35vw,22px)/1.25 Archivo,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-#hero .tag{margin-bottom:6px}
+#hero .tag{margin-bottom:10px;font-weight:600}
+/* a soft bank of cloud behind the hero's words, so they never sit straight on trees and shopfronts */
+#hero .sub{isolation:isolate}
+#hero .sub::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-90px -90px -120px calc(-1.4*var(--pad));
+  background:radial-gradient(closest-side,rgba(243,246,250,.94) 0,rgba(242,245,249,.86) 42%,rgba(240,244,248,.5) 70%,rgba(240,244,248,0) 100%)}
 .ft .tag{font-size:clamp(14px,1.1vw,18px);opacity:.9}
 @media(max-width:700px){.tag span{display:block}}
 #hero .hl{font:300 clamp(40px,5.4vw,92px)/.98 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.005em;margin:16px 0 18px;text-shadow:0 0 40px rgba(255,250,240,.6)}
