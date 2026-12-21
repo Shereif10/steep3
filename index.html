@@ -59,7 +59,7 @@ h2{text-wrap:balance}
 /* the hour of the day, bottom left */
 
 /* opening screen: a point climbs the ridge while the pictures arrive, then the clouds behind it part */
-html.js header,html.js #smooth-wrapper,html.js #dots,html.js #pins,html.js #osm{visibility:hidden}
+html.js header,html.js #smooth-wrapper,html.js #dots,html.js #pins{visibility:hidden}
 #climb{position:fixed;inset:0;z-index:50;color:var(--ink);overflow:hidden;touch-action:none;transition:opacity .9s ease,visibility 0s .9s}
 #climb::before{content:"";position:absolute;inset:0;background:var(--cream);transition:opacity 1.6s ease}
 #climb.sky::before{opacity:.35}
@@ -178,7 +178,7 @@ form button:active{transform:scale(.97)}
 footer{position:relative;z-index:5;padding:40px var(--pad) 34px;color:var(--cream);border-top:1px solid rgba(237,231,209,.18);background:linear-gradient(transparent,rgba(12,14,20,.55))}
 .ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}
 .ft img{width:190px}
-.ft p{font-size:14px;max-width:46ch;opacity:.8}.ft p+p{margin-top:8px}
+.ft p{font-size:14px;max-width:46ch;opacity:.8}.ft .credit{font-size:11px;opacity:.5}.ft p+p{margin-top:8px}
 
 
 /* ===== content, round 10: larger type, more to read, pictures that rise out of the cloud ===== */
@@ -326,7 +326,6 @@ header:not(.ink)::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1
   #spaces .in{align-content:end;padding-bottom:24px;gap:16px}.list a{grid-template-columns:minmax(0,1fr) auto;min-height:74px;padding-block:8px;gap:4px 14px}.list .mono{grid-column:1}.list a>span:nth-child(2){grid-column:1}.list .arr{grid-column:2;grid-row:1/3}
   #ridge .facts li{flex:1 1 40%;padding:12px 14px 0 0}}
 @media(max-height:500px) and (orientation:landscape){#ridge .bi{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}#ridge .facts li{flex-basis:30%;padding-top:8px}.list a{min-height:64px}}
-#osm{position:fixed;left:var(--pad);bottom:14px;z-index:6;font-size:11px;letter-spacing:.06em;color:var(--cream);text-decoration:none;opacity:0;visibility:hidden}
 
 @media (prefers-reduced-motion:reduce){.dot b::after,#hero .cue svg{animation:none}}
 </style>
@@ -345,7 +344,6 @@ setTimeout(function(){document.documentElement.classList.remove('js');document.g
 <div id="bg" aria-hidden="true"></div>
 <div id="dots"></div>
 <div id="pins" aria-hidden="true"></div>
-<a id="osm" class="mono" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map data © OpenStreetMap contributors</a>
 <div id="bar" aria-hidden="true"></div>
 
 <header id="top">
@@ -362,7 +360,6 @@ setTimeout(function(){document.documentElement.classList.remove('js');document.g
     <p class="mono">The highest point in El Sheikh Zayed</p>
     <p class="hl"><span>Discover</span> <b>A higher perspective</b> <span>In El&nbsp;Sheikh&nbsp;Zayed</span></p>
   </div>
-  <a class="cue mono" href="#ridge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 2l10 10-10 10L2 12z"/><path d="M12 8v8M8.5 12.5L12 16l3.5-3.5"/></svg>Scroll to explore</a>
 </section>
 
 <section id="ridge" class="ch" data-s="1" aria-labelledby="t1">
@@ -423,7 +420,7 @@ setTimeout(function(){document.documentElement.classList.remove('js');document.g
 <footer>
   <div class="ft">
     <img src="img/logoA-cream.png" alt="Steep, by CIVILIA Developments">
-    <div><p class="mono">The highest point in El Sheikh Zayed</p></div>
+    <div><p class="mono">The highest point in El Sheikh Zayed</p><p class="credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p></div>
   </div>
 </footer>
 </div></div>
@@ -829,11 +826,11 @@ const PINS = [
   {x:.203, y:.571, t:'Waslet Dahshur Road'},
   {x:.862, y:.828, t:'26th of July Corridor'}];
 $('#pins').innerHTML = PINS.map(p => `<div class="dot${p.home ? ' home' : ''}"><b></b><span>${p.t}</span>${p.home ? '<i><img src="img/hs-approach.webp" alt="" width="720" height="480" decoding="async" fetchpriority="low"><em class="mono">Al Mostakbal Road</em><strong>Steep Mall</strong><small>The highest point in El Sheikh Zayed.</small></i>' : ''}</div>`).join('');
-const pinEls = $$('#pins .dot'), osm = $('#osm');
+const pinEls = $$('#pins .dot');
 let pinsOn = true;
 function pins(c, show, t) {
-  if (show <= .01) { if (pinsOn) { pinsOn = false; osm.style.visibility = 'hidden'; pinEls.forEach(el => { el.style.opacity = '0.001'; el.classList.remove('on'); }); } return; }
-  pinsOn = true; osm.style.visibility = 'visible'; osm.style.opacity = show * .75;
+  if (show <= .01) { if (pinsOn) { pinsOn = false; pinEls.forEach(el => { el.style.opacity = '0.001'; el.classList.remove('on'); }); } return; }
+  pinsOn = true;
   pinEls.forEach((el, k) => { const P = PINS[k], [x, y] = toScreen(c, AR[MI], mouse, t, P.x, P.y);
     const inside = x > 16 && x < vw - 16 && y > 76 && y < vh - 16;
     el.classList.toggle('on', !!P.home && c.f > .92); el.classList.toggle('flip', x > Math.min(vw * .72, vw - 170));
@@ -997,7 +994,7 @@ function textMotion() {
   $$('.list li').forEach((li, i) => gsap.from(li, {x:80, autoAlpha:0, ease:'power3.out', scrollTrigger:{trigger:'#spaces', start:`top+=${vh * (.15 + i * .08)} bottom`, end:`top+=${vh * (.5 + i * .08)} bottom`, scrub:SC}}));
   gsap.from('#partners .pg', {y:60, autoAlpha:0, stagger:.06, ease:'power2.out', scrollTrigger:{trigger:'#partners', start:'top 85%', end:'top 45%', scrub:SC}});
   gsap.from('#contact .blk-in', {y:80, autoAlpha:0, stagger:.15, ease:'power3.out', scrollTrigger:{trigger:'#contact .ct', start:'top 95%', end:'top 45%', scrub:SC}});
-  gsap.to('#hero .sub, #hero .cue', {y:-60, autoAlpha:0, ease:'none', scrollTrigger:{trigger:'#hero', start:'10% top', end:'60% top', scrub:SC}});
+  gsap.to('#hero .sub', {y:-60, autoAlpha:0, ease:'none', scrollTrigger:{trigger:'#hero', start:'10% top', end:'60% top', scrub:SC}});
 }
 
 /* ---------- form ---------- */
@@ -1022,7 +1019,7 @@ const go = () => {
   document.documentElement.classList.remove('js');
   if (RM) { intro = 0; return; }
   const o = {v:1}; gsap.to(o, {v:0, duration:3.2, ease:'power2.inOut', onUpdate:() => intro = o.v});
-  gsap.from('header, #hero .cue', {y:-16, autoAlpha:0, duration:1.1, ease:'power2.out', delay:2});
+  gsap.from('header', {y:-16, autoAlpha:0, duration:1.1, ease:'power2.out', delay:2});
   gsap.from('#hero .sub > *', {y:40, autoAlpha:0, filter:'blur(10px)', duration:1.4, ease:'power3.out', stagger:.16, delay:1.6});
 };
 
