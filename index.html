@@ -226,6 +226,10 @@ html:not(.sm) .ch{padding-top:22vh}
 .ins.c{top:118vh;left:calc(var(--pad) + 14vw);width:min(27vw,420px);aspect-ratio:3/2}
 .ch .pw,.ch>.blk{z-index:2}
 #hero .sub{max-width:min(900px,70vw)}
+.tag{font:500 clamp(15px,1.35vw,22px)/1.25 Archivo,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+#hero .tag{margin-bottom:6px}
+.ft .tag{font-size:clamp(14px,1.1vw,18px);opacity:.9}
+@media(max-width:700px){.tag span{display:block}}
 #hero .hl{font:300 clamp(40px,5.4vw,92px)/.98 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.005em;margin:16px 0 18px;text-shadow:0 0 40px rgba(255,250,240,.6)}
 #hero .hl span{display:block;font-size:.45em;letter-spacing:.02em}#hero .hl span+b+span{font-size:.4em;margin-top:.5em}#hero .hl b{display:block}
 .list h3{font-size:clamp(26px,2.4vw,40px)!important}
@@ -357,7 +361,7 @@ setTimeout(function(){document.documentElement.classList.remove('js');document.g
 <section id="hero" data-s="0" aria-labelledby="h1">
   <h1 id="h1"><span class="sr">Steep Mall, El Sheikh Zayed</span></h1>
   <div class="sub">
-    <p class="mono">The highest point in El Sheikh Zayed</p>
+    <p class="tag">The highest point <span>in El Sheikh Zayed</span></p>
     <p class="hl"><span>Discover</span> <b>A higher perspective</b> <span>In El&nbsp;Sheikh&nbsp;Zayed</span></p>
   </div>
 </section>
@@ -420,7 +424,7 @@ setTimeout(function(){document.documentElement.classList.remove('js');document.g
 <footer>
   <div class="ft">
     <img src="img/logoA-cream.png" alt="Steep, by CIVILIA Developments">
-    <div><p class="mono">The highest point in El Sheikh Zayed</p><p class="credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p></div>
+    <div><p class="tag">The highest point <span>in El Sheikh Zayed</span></p><p class="credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p></div>
   </div>
 </footer>
 </div></div>
