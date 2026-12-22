@@ -514,7 +514,7 @@ $('#list').innerHTML = SP.map(s => `<li><a href="#contact" data-k="${s.k}"><span
    dap: sunlight moving through trees,
    shade (darkening behind the text, at x = sx), motes (dust in the light), night (city lights flicker), fog: placeholder colour. */
 const S = [
-  {id:'hero',     h:17.6,    img:'hero-sun', p:'hero-sun-p', sky:1, z:[1.02,.99], c:[[.5,.45],[.5,.43]], m:[[.46,.5],[.46,.47]], desat:.05, haze:0, bank:[0,.7], shade:0, sx:.5, motes:0, night:0, fog:[.93,.9,.83], ink:1, v:0, label:'Steep'},
+  {id:'hero',     h:17.6,    img:'hero-sun', p:'hero-sun-p', pt:'hero-sun-pt', sky:1, z:[1.02,.99], c:[[.5,.45],[.5,.43]], m:[[.46,.5],[.46,.47]], desat:.05, haze:0, bank:[0,.7], shade:0, sx:.5, motes:0, night:0, fog:[.93,.9,.83], ink:1, v:0, label:'Steep'},
   {id:'location', h:20.8,   img:'map',                            z:[1.2,1.7], c:[[.5,.43],[.5,.36]],  m:[[.52,.45],[.43,.4]], desat:0, haze:.02, bank:[0,0], shade:.42, sx:.12, motes:0, night:0,  fog:[.16,.22,.29], ink:0, v:.18, label:'Location'},
   {id:'ridge',    h:31.6,   img:'hill-sunset', mask:1, p:'hill-sunset-p', z:[1.0,1.06], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.04, bank:[0,0], shade:0,   sx:.15, motes:0, night:0,  fog:[.94,.8,.68], ink:0, v:.18, label:'From above'},
   {id:'spaces',   h:21.5, img:'hill-night', mask:1,  p:'hill-night-p',  z:[1.1,1.13], c:[[.6,.5],[.6,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.02, bank:[0,0], shade:.74, sx:.95, motes:0, night:.6, fog:[.1,.11,.18],  ink:0, v:.18, label:'Levels'},
@@ -842,7 +842,7 @@ async function img(url) {
   return tag(url); }
 async function load(i, light) {
   const tall = !!S[i].p && upright(); if (tall && loaded[i] && TALL[i]) return;
-  const url = tall ? `img/${S[i].p}.webp` : light ? `img/${S[i].img}-1280.webp` : src(S[i].img, S[i].file); let im = await img(url); await shaders; if (!gl && im && im.close) im = await tag(url);
+  const url = tall ? `img/${S[i].pt && innerWidth / innerHeight > .62 ? S[i].pt : S[i].p}.webp` : light ? `img/${S[i].img}-1280.webp` : src(S[i].img, S[i].file); let im = await img(url); await shaders; if (!gl && im && im.close) im = await tag(url);
   if (im) { const ar = (im.naturalWidth || im.width) / (im.naturalHeight || im.height);
     if (gl) { await put(i, TX, im); free(im); } else fb[i].appendChild(im);
     AR[i] = ar; TALL[i] = tall; loaded[i] = true; }
