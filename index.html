@@ -882,8 +882,10 @@ const PTS = [
   {x:.195, y:.62,  img:'pt-shops', t:'Shops at street level', d:'Glass shopfronts open straight to the street and the plaza.'},
   {x:.297, y:.413, img:'pt-frame', t:'The copper frame', d:'Tall copper fins carry the Steep name over the entrance. A landmark by day, lit by night.'},
   {x:.42,  y:.67,  img:'pt-atrium', t:'Up from the plaza', d:'Wide steps bring visitors straight from the street into the mall, past planted beds and shopfronts.'},
-  {x:.539, y:.306, img:'pt-office', t:'The business floors', d:'Medical on the second floor, administrative on the third and fourth, under planted roofs.'},
-  {x:.789, y:.455, tx:.45, ty:.2, img:'pt-terrace', t:'Over the city', d:'Open terraces face the horizon, with El Sheikh Zayed spread out below.'}];
+  {x:.539, y:.306, img:'pt-office', t:'The business floors', d:'Offices on the third and fourth floors, under planted roofs.'},
+  {x:.553, y:.45,  img:'pt-clinics', t:'The clinics', d:'Clinics on the second floor, above the shops and cafés.'},
+  {x:.627, y:.544, img:'pt-fnb', t:'Restaurants and cafés', d:'Tables out on the terraces, with the city lit up below.'},
+  {x:.789, y:.455, tx:.45, ty:.2, img:'pt-city', t:'Over the city', d:'Open terraces face the horizon, with El Sheikh Zayed spread out below.'}];
 $('#dots').innerHTML = PTS.map((p, k) => `<div class="dot"><button type="button" class="hs" aria-expanded="false" aria-controls="hs${k}"><b></b><span>${p.t}</span></button><i id="hs${k}" role="region" aria-label="${p.t}"><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button><img src="img/${p.img}.webp" alt="" width="1200" height="800" decoding="async" fetchpriority="low"><strong>${p.t}</strong><small>${p.d}</small></i></div>`).join('');
 const dotEls = $$('#dots .dot');
 function toScreen(c, ia, mouse, t, px, py) {
