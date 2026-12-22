@@ -342,6 +342,8 @@ html:not(.sm) header.over::after{opacity:1}
 @media(max-height:500px) and (orientation:landscape){#dots .dot i{width:min(480px,58vw)!important;display:grid;grid-template-columns:44% minmax(0,1fr);grid-template-rows:1fr 1fr;padding:0!important;height:180px}
   #dots .dot i img{display:block!important;grid-row:1/3;height:100%;margin:0;aspect-ratio:auto}#dots .dot i strong{align-self:end;padding-right:52px}#dots .dot i small{align-self:start}}
 @media(min-width:901px) and (max-height:500px) and (orientation:landscape){#dots .dot i{width:min(480px,44vw)!important}}
+/* upright screens: the hero's words sit in the dusk sky, the building fills the lower half */
+@media(max-aspect-ratio:9/10){#hero .sub{top:calc(84px + 5vh);bottom:auto}#hero .sub::before{display:none}}
 /* levels */
 @media(min-aspect-ratio:9/10){
   #spaces .in{grid-template-columns:minmax(0,1fr);justify-items:end;align-content:center;gap:34px;padding-right:var(--pad)}
@@ -605,7 +607,9 @@ function cam(i, y) {
   if (S[i].id === 'ridge') return ridgeCam(y);
   if (S[i].id === 'location') return mapCam(y);
   const s = S[i], [a, b] = R[i], t = ease(Math.min(1, Math.max(0, (y - a) / (b - a))));
-  if (TALL[i]) return {z:(s.sky ? 1.06 : 1) + .03 * t, x:.5, y:s.sky ? .42 : tallY(), t};
+  if (TALL[i] && s.sky) { /* the tall hero photo sits on the bottom of the screen; any extra height comes off its sky */
+    const z = 1 + .03 * t, ia = AR[i], asp = vw / vh, hy = (asp > ia ? ia / asp : 1) / z / 2; return {z, x:.5, y:1 - hy, t}; }
+  if (TALL[i]) return {z:1 + .03 * t, x:.5, y:tallY(), t};
   const nar = narrow(), h0 = fit(AR[i], .93), Z = nar && s.sky ? [1.0, .97] : s.z, z = lerp(Z[0], Z[1], t);
   if (s.f) { /* a framed picture: put its centre where f says on screen */
     const F = nar && s.mf ? s.mf : s.f, ia = AR[i], asp = vw / vh;
@@ -1000,7 +1004,7 @@ function frame(now) {
   const mv = st.A === MI ? 1 - (st.B !== MI ? st.mix : 0) : st.B === MI ? st.mix : 0;
   pins(st.A === MI ? ca : cb, mv * (1 - Math.min(1, fog * 1.4)), t);
   /* header and bar follow the scene */
-  if (st.dom !== lastDom) { lastDom = st.dom; const ink = !!S[st.dom].ink;
+  if (st.dom + (TALL[st.dom] ? .5 : 0) !== lastDom) { lastDom = st.dom + (TALL[st.dom] ? .5 : 0); const ink = !!S[st.dom].ink && !(S[st.dom].sky && TALL[st.dom]);  /* the tall hero has a dusk sky at the top: cream header */
     header.classList.toggle('ink', ink);
     document.querySelector('meta[name=theme-color]').content = ink ? '#EDE7D1' : '#1d1917'; }
   headerBar();
