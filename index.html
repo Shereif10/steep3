@@ -114,7 +114,7 @@ section{position:relative}
 .go:active{transform:scale(.97)}
 
 /* 0. above the clouds */
-#hero{height:100vh;height:100svh;color:var(--ink)}
+#hero{height:100vh;height:100svh;color:var(--cream)}
 #hero .sub{position:absolute;left:var(--pad);bottom:clamp(24px,5vh,48px);max-width:34ch}
 #hero .cue{position:absolute;right:var(--pad);bottom:clamp(24px,5vh,48px);display:flex;align-items:center;gap:14px;min-height:44px;text-decoration:none}
 #hero .cue svg{width:22px;height:22px;animation:spin 9s linear infinite}
@@ -231,10 +231,10 @@ html:not(.sm) .ch{padding-top:22vh}
 /* a soft bank of cloud behind the hero's words, so they never sit straight on trees and shopfronts */
 #hero .sub{isolation:isolate}
 #hero .sub::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-46px -70px -90px calc(-1.4*var(--pad));
-  background:radial-gradient(closest-side,rgba(243,246,250,.86) 0,rgba(242,245,249,.76) 45%,rgba(240,244,248,.4) 72%,rgba(240,244,248,0) 100%)}
+  background:radial-gradient(closest-side,rgba(30,22,18,.55) 0,rgba(30,22,18,.38) 50%,rgba(30,22,18,0) 100%)}
 .ft .tag{font-size:clamp(14px,1.1vw,18px);opacity:.9}
 @media(max-width:700px){.tag span{display:block}}
-#hero .hl{font:300 clamp(40px,5.4vw,92px)/.98 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.005em;margin:16px 0 18px;text-shadow:0 0 40px rgba(255,250,240,.6)}
+#hero .hl{font:300 clamp(40px,5.4vw,92px)/.98 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.005em;margin:16px 0 18px;text-shadow:0 2px 30px rgba(20,14,10,.55)}
 #hero .hl span{display:block;font-size:.45em;letter-spacing:.02em}#hero .hl span+b+span{font-size:.4em;margin-top:.5em}#hero .hl b{display:block}
 .list h3{font-size:clamp(26px,2.4vw,40px)!important}
 .list a{min-height:100px}
@@ -266,7 +266,7 @@ html:not(.sm) .ch{padding-top:22vh}
 #pins .home span{left:24px;top:-13px;font-size:13px;background:var(--rust);border-color:rgba(237,231,209,.5)}
 .dot.on{z-index:3}
 /* small screens: words passing under the header soften, so the logo and the call button stay readable */
-@media(max-width:900px){header::before{content:"";position:absolute;inset:0 0 -20px;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}}
+@media(max-width:900px){header:not(.ink)::before{content:"";position:absolute;inset:0 0 -20px;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}}
 /* tall screens: the card sits centred under its point, or over it when the point is low */
 @media(max-width:1100px) and (orientation:portrait){
   .dot i,.dot.flip i{left:auto;right:auto;top:34px;transform:translate(-50%,14px);width:min(380px,84vw)}
@@ -512,7 +512,7 @@ $('#list').innerHTML = SP.map(s => `<li><a href="#contact" data-k="${s.k}"><span
    dap: sunlight moving through trees,
    shade (darkening behind the text, at x = sx), motes (dust in the light), night (city lights flicker), fog: placeholder colour. */
 const S = [
-  {id:'hero',     h:7,    img:'hero-sun', sky:1, z:[.84,.74], c:[[.46,.43],[.46,.35]], m:[[.48,.41],[.48,.35]], desat:.05, haze:0, bank:[.08,.7], shade:0, sx:.5, motes:0, night:0, fog:[.93,.9,.83], ink:1, v:0, label:'Steep'},
+  {id:'hero',     h:7,    img:'hero-sun', p:'hero-sun-p', sky:1, z:[1.02,.99], c:[[.5,.45],[.5,.43]], m:[[.46,.5],[.46,.47]], desat:.05, haze:0, bank:[0,.7], shade:0, sx:.5, motes:0, night:0, fog:[.93,.9,.83], ink:1, v:0, label:'Steep'},
   {id:'location', h:20.8,   img:'map',                            z:[1.2,1.7], c:[[.5,.43],[.5,.36]],  m:[[.52,.45],[.43,.4]], desat:0, haze:.02, bank:[0,0], shade:.42, sx:.12, motes:0, night:0,  fog:[.16,.22,.29], ink:0, v:.18, label:'Location'},
   {id:'ridge',    h:31.6,   img:'hill-sunset', mask:1, p:'hill-sunset-p', z:[1.0,1.06], c:[[.5,.5],[.5,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.04, bank:[0,0], shade:0,   sx:.15, motes:0, night:0,  fog:[.94,.8,.68], ink:0, v:.18, label:'From above'},
   {id:'spaces',   h:21.5, img:'hill-night', mask:1,  p:'hill-night-p',  z:[1.1,1.13], c:[[.6,.5],[.6,.5]],    m:[[.36,.5],[.36,.5]],  desat:0, haze:.02, bank:[0,0], shade:.74, sx:.95, motes:0, night:.6, fog:[.1,.11,.18],  ink:0, v:.18, label:'Levels'},
@@ -605,14 +605,18 @@ function cam(i, y) {
   if (S[i].id === 'ridge') return ridgeCam(y);
   if (S[i].id === 'location') return mapCam(y);
   const s = S[i], [a, b] = R[i], t = ease(Math.min(1, Math.max(0, (y - a) / (b - a))));
-  if (TALL[i]) return {z:1 + .03 * t, x:.5, y:tallY(), t};
-  const nar = narrow(), h0 = fit(AR[i], .93), Z = nar && s.sky ? [h0, h0 * .9] : s.z, z = lerp(Z[0], Z[1], t);
+  if (TALL[i]) return {z:(s.sky ? 1.06 : 1) + .03 * t, x:.5, y:s.sky ? .42 : tallY(), t};
+  const nar = narrow(), h0 = fit(AR[i], .93), Z = nar && s.sky ? [1.0, .97] : s.z, z = lerp(Z[0], Z[1], t);
   if (s.f) { /* a framed picture: put its centre where f says on screen */
     const F = nar && s.mf ? s.mf : s.f, ia = AR[i], asp = vw / vh;
     const spx = (asp > ia ? 1 : asp / ia) / z, spy = (asp > ia ? ia / asp : 1) / z;
     return {z, x: .5 - (F[0] - .5) * spx, y: .5 - (F[1] - .5) * spy + (t - .5) * .02, t}; }
   const C = nar && s.m ? s.m : s.c, up = nar && s.sky ? Math.max(0, .64 - (vh - 300) / vh) / z : 0;
-  return {z, x: lerp(C[0][0], C[1][0], t), y: lerp(C[0][1], C[1][1], t) + up, t};
+  let x = lerp(C[0][0], C[1][0], t), yy = lerp(C[0][1], C[1][1], t) + up;
+  if (s.sky) { /* the whole photo: never show past its edges */
+    const ia = AR[i], asp = vw / vh, hx = (asp > ia ? 1 : asp / ia) / z / 2, hy = (asp > ia ? ia / asp : 1) / z / 2;
+    x = Math.min(1 - hx, Math.max(hx, x)); yy = Math.min(1 - hy, Math.max(hy, yy)); }
+  return {z, x, y: yy, t};
 }
 /* how far the second picture of a pair has taken over */
 function pairAt(i, y) { const s = S[i]; if (!s.pair || !loaded2[i]) return 0;
@@ -668,7 +672,7 @@ vec4 layer(sampler2D t,sampler2D t2,vec4 c,vec4 p,vec4 r,vec2 uv,float asp,out f
    vec2 q=(iuv-.5)*vec2(1.,.82);float e=length(q)*2.;
    float nz=fbm(iuv*vec2(3.2,2.4)+vec2(uT*.05,-uT*.03));
    a=ins*(1.-smoothstep(.5,.92,e+(nz-.5)*.62));}
-  else a=col.a*ins*smoothstep(0.,.14,iuv.x)*(1.-smoothstep(.86,1.,iuv.x))*(1.-smoothstep(.87,1.,iuv.y));
+  else a=col.a*ins;
   vec3 base=col.rgb;
   /* the building stands out from the sky: a soft shadow behind it, away from the sun, and a little more contrast */
   vec2 so=vec2(-.017,-.03);float ss=0.;for(int k=0;k<12;k++){float g=float(k)*2.39996,rr=.006+.0042*float(k);ss+=texture2D(t,iuv+so+vec2(cos(g),sin(g)*1.777)*rr,3.2).a;}
@@ -695,7 +699,7 @@ vec4 layer(sampler2D t,sampler2D t2,vec4 c,vec4 p,vec4 r,vec2 uv,float asp,out f
  if(p.w>0.){float h=hash(floor(iuv*vec2(520.,300.)));float tw=.5+.5*sin(uT*(1.2+2.6*h)+h*50.);
   o*=1.+p.w*uNk*.55*(tw-.35)*smoothstep(.45,.85,l)*step(.55,h);}
  /* on a tall screen the picture is shorter than the screen: cloud closes over its top and bottom */
- float ed=1.;if(span.y>1.02){float ey=iuv.y+(texture2D(tC1,vec2(uv.x,1.-uv.y)).r-.5)*.22;
+ float ed=1.;if(span.y>1.02&&p.x<.5){float ey=iuv.y+(texture2D(tC1,vec2(uv.x,1.-uv.y)).r-.5)*.22;
   ed=mix(1.,smoothstep(.0,.15,ey)*(1.-smoothstep(.85,1.,ey)),smoothstep(1.02,1.12,span.y));}
  return vec4(grade(o),ed);}
 void main(){vec2 uv=vec2(gl_FragCoord.x/uRes.x,1.-gl_FragCoord.y/uRes.y);float asp=uRes.x/uRes.y;
@@ -742,7 +746,7 @@ void main(){vec2 uv=vec2(gl_FragCoord.x/uRes.x,1.-gl_FragCoord.y/uRes.y);float a
  float hide=mix(uHide.x,uHide.y,m);
  /* until its words have passed, a chapter's picture stays fully under the cloud */
  /* cloud stays in the sky and at the foot of the building, off its face */
- float face=isSky*pres;float on=face*(1.-smoothstep(.84,1.,uv.y));al*=1.-.94*on;haze*=1.-on;mist*=1.-on;wa*=1.-.94*face;
+ float face=isSky*pres;float on=face*(1.-smoothstep(.84,1.,uv.y));al*=1.-.94*on;haze*=1.-on;mist*=1.-on;wa*=1.-.94*face;float hc=isSky;al*=1.-hc;wa*=1.-hc;mist*=1.-hc;haze*=1.-hc;
  float amt=clamp(max(max(max(sea,fog),hide),max(max(haze,al),mist)),0.,1.);
  col=mix(col,cc,amt);
  col=mix(col,mix(cc,uLit,.5),wa*(1.-amt*.5));
