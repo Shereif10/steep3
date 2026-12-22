@@ -912,7 +912,7 @@ function pins(c, show, t) {
     const inside = x > 16 && x < vw - 16 && y > 76 && y < vh - 16;
     el.classList.toggle('flip', x > Math.min(vw * .72, vw - 170));
     /* the names come in once the words have moved on */
-    const late = Math.min(1, Math.max(0, (c.f - .25) / .4)); const before = 1 - mapW(); /* the mall shows on the bare map first, steps back for the words, then comes back with the names */
+    const late = Math.min(1, Math.max(0, (c.f - .25) / .4)); const before = 1 - Math.min(1, Math.max(0, ((sy - LG) / vh - .08) / .14)); /* the mall shows on the bare map first, steps back for the words, then comes back with the names */
     el.style.opacity = inside ? show * (P.home ? (vw < 1300 || vh < 500 ? Math.max(late, before) : 1) : .85 * Math.max(late, before)) : 0;
     el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`; }); }
 
