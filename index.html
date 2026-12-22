@@ -998,7 +998,10 @@ function frame(now) {
   dotEls.forEach((el, k) => { if (dv <= .01) { if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden'; return; }
     const P = ptOf(PTS[k]), [x, yy] = toScreen(c1, AR[RI], mouse, t, P.x, P.y), inside = x > 10 && x < vw - 10 && yy > 70 && yy < vh - 10, on = open === k;
     const cd = el.querySelector('i'), cw = cd.offsetWidth, hh = cd.offsetHeight / 2;
-    el.classList.toggle('flip', vw <= 900 ? x > vw * .62 : x > vw * .62 || x + 46 + cw > vw);
+    /* each point keeps its label on one side: points on the right half of the picture always show it on their left; the others move it
+       only when the card would not fit, and with a margin, so a label never jumps back and forth as the picture drifts */
+    const was = el.classList.contains('flip'), m = was ? -40 : 0;
+    el.classList.toggle('flip', vw <= 900 ? x > vw * .62 + m : PTS[k].x > .6 || x + 46 + cw > vw + m);
     /* the card never leaves the screen: beside the point on wide screens, under it on narrow ones */
     if (vw > 900) el.style.setProperty('--dy', `${(Math.min(vh - hh - 20, Math.max(hh + 84, yy)) - yy).toFixed(1)}px`);
     else el.style.setProperty('--dy', `${Math.min(0, vh - 12 - yy - 34 - hh * 2).toFixed(1)}px`);
